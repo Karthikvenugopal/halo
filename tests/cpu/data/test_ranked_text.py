@@ -9,10 +9,12 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
+from datasets import load_from_disk
 from trl.data_utils import _pack_bfd
 
 from halo.data.pipeline.coordinated_map import scratch_dataset_maps
 from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.preparation import preprocess_dataset
 from halo.data.preprocessed.prepare_dataset_tool import (
     PrepareDatasetArguments,
     load_input_dataset,
@@ -141,6 +143,26 @@ def test_reject_every_row_and_detect_replacement(tmp_path, monkeypatch, gemma):
         data.path.write_bytes(b"changed")
         with pytest.raises(RuntimeError, match="changed"):
             tokenize_dataset(data, tok, config)
+
+
+def test_streamed_artifact_reopens_with_exact_windows(tmp_path, monkeypatch, gemma):
+    values = ["hello", "", None, "> </", "   ", "\n\n\n", "3" * 110] * 275
+    data, tok, config = _case(tmp_path, monkeypatch, gemma, values)
+    dest = str(tmp_path / "staged")
+    with scratch_dataset_maps(str(tmp_path / "scratch")):
+        result = preprocess_dataset({"train": data}, tok, config, output_dir=dest)
+    reloaded = load_from_disk(dest)
+    ids = gemma.encode(pa.array(values), 1)
+    expected = pa.concat_tables(
+        [
+            _pack_bfd(pa.table({"input_ids": ids.slice(i, 1000)}), 32, on_seq_length_overflow="truncate")
+            for i in range(0, len(ids), 1000)
+        ]
+    )
+    assert list(reloaded) == ["train"]
+    assert result["metadata"].total_train_examples == len(expected)
+    assert reloaded["train"][:] == expected.to_pydict()
+    assert result["train"][:] == reloaded["train"][:]
 
 
 def test_modified_tokenizer_does_not_use_graph(tmp_path, monkeypatch):

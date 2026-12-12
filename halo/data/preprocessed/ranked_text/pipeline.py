@@ -18,6 +18,7 @@ from halo.data.preprocessed.ranked_text.loader import RankedTokenizer, enabled
 from halo.data.preprocessed.ranked_text.packing import pack_batches
 from halo.data.preprocessed.ranked_text.pages import UnsupportedLayout, token_batches
 from halo.data.preprocessed.ranked_text.source import ParquetSource
+from halo.data.preprocessed.ranked_text.storage import write_train
 
 logger = logging.getLogger(__name__)
 _BUFFER_LIMIT = 768 << 20
@@ -60,7 +61,13 @@ def _collect(batches: Iterator[pa.RecordBatch], split: str, scratch: str) -> Dat
 
 
 def ranked_split(
-    dataset, tokenizer, config: PreprocessingConfig, split: str, *, pack_window: int = 0
+    dataset,
+    tokenizer,
+    config: PreprocessingConfig,
+    split: str,
+    *,
+    pack_window: int = 0,
+    staging_dir: str | None = None,
 ) -> Dataset | None:
     if not isinstance(tokenizer, RankedTokenizer) or not isinstance(dataset, ParquetSource):
         return None
@@ -99,6 +106,8 @@ def ranked_split(
                 else _documents(pages)
             )
             with closing(out):
+                if staging_dir is not None:
+                    return write_train(out, staging_dir)
                 return _collect(out, split, scratch)
 
     logger.info(f"Tokenizing {split} with ranked text ({readers} readers and {packers} packers)")
