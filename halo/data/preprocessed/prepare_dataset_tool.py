@@ -22,6 +22,8 @@ from halo.data.conversation import TEMPLATE_COLUMN_KNOBS
 from halo.data.pipeline.coordinated_map import dataset_num_proc_override, ensure_cache_dir, scratch_dataset_maps
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.preparation import preprocess_dataset
+from halo.data.preprocessed.ranked_text.loader import RankedTokenizer, load_ranked_tokenizer
+from halo.data.preprocessed.ranked_text.source import ParquetSource, open_parquet
 from halo.data.render_columns import reject_missing_render_column
 from halo.data.sources.loading import load_dataset_from_source, split_train_test
 from halo.data.sources.paths import EVAL_SPLIT_NAMES, METADATA_FILE, parse_dataset_destination, parse_s3_uri
@@ -81,8 +83,11 @@ def apply_tokenizer_overrides(tokenizer, config: PreprocessingConfig) -> None:
         tokenizer.pad_token = tokenizer.eos_token
 
 
-def load_tokenizer(config: PreprocessingConfig) -> PreTrainedTokenizer:
+def load_tokenizer(config: PreprocessingConfig) -> PreTrainedTokenizer | RankedTokenizer:
     logger.info(f"Loading tokenizer from {config.model_name_or_path}")
+    ranked = load_ranked_tokenizer(config)
+    if ranked is not None:
+        return ranked
     tokenizer = AutoTokenizer.from_pretrained(config.model_name_or_path, trust_remote_code=config.trust_remote_code)
     apply_tokenizer_overrides(tokenizer, config)
 
@@ -107,10 +112,15 @@ def load_vlm_processor(config: PreprocessingConfig):
     return processor
 
 
-def load_input_dataset(args: PrepareDatasetArguments) -> DatasetDict:
-    """A DatasetDict with a ``train`` split, its test split cut by ``test_size`` when set."""
+def load_input_dataset(args: PrepareDatasetArguments) -> DatasetDict | dict[str, ParquetSource]:
+    """A train split and optional test split. A local unsplit file can stream at tokenization."""
     logger.info(f"Loading dataset from {args.input}")
 
+    if not args.test_size:
+        view = open_parquet(args.input)
+        if view is not None:
+            logger.info(f"  train: {len(view)} examples, columns: {view.column_names}")
+            return {"train": view}
     dataset = load_dataset_from_source(args.input)
 
     if isinstance(dataset, Dataset):
@@ -145,7 +155,9 @@ def load_input_dataset(args: PrepareDatasetArguments) -> DatasetDict:
     return dataset
 
 
-def require_declared_columns(dataset: DatasetDict, config: PreprocessingConfig, source: str) -> None:
+def require_declared_columns(
+    dataset: DatasetDict | dict[str, ParquetSource], config: PreprocessingConfig, source: str
+) -> None:
     """Refuse a column knob naming no column of the baked splits, before a map worker dies on a bare ``KeyError`` or an
     optional column is silently left out."""
     rendered = "text_field" if config.mode == "text" else "conversation_field"
@@ -258,7 +270,11 @@ def bake_scratch_path(destination: str) -> str:
 
 
 def bake(
-    dataset: DatasetDict, tokenizer_or_processor, config: PreprocessingConfig, output_dir: str, scratch: str
+    dataset: DatasetDict | dict[str, ParquetSource],
+    tokenizer_or_processor,
+    config: PreprocessingConfig,
+    output_dir: str,
+    scratch: str,
 ) -> None:
     """Every intermediate map writes ``scratch``, cleared of a killed bake's first and removed afterwards, since no
     later run re-reads them."""

@@ -77,6 +77,14 @@ Over-length rows are dropped in `chat` and `--is_vlm` mode. `--mode text` instea
 truncates each document to `--max_length` (reserving the last slot for the appended EOS), unless
 `--pack_sequences` is set.
 
+For an offline packed text bake, `HALO_RANKED_TEXT=1` opts into a compiled BPE grammar with the HF backend.
+It streams one unsplit local Parquet file in bounded batches, drops null and empty rows, retains the all-ones
+mask for tokenization and respects `append_eos`. The BFD path packs the same map windows as TRL before
+publishing the ordinary artifact. It requires one of the exact local tokenizer snapshots described in the
+[build notes](../../competition/grammar/README.md), Linux x86-64-v3 and the image's tokenizer versions.
+Unsupported models, overrides and layouts use the original tokenizer or Arrow reader. A corrupt selected
+grammar, binary or changing source raises an error. The opt-in leaves distributed training paths alone.
+
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered
 assistant turn. The same two causes are caught again after the label bake, where a probe of the first

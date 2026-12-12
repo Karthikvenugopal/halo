@@ -26,6 +26,9 @@ from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_r
 from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.ranked_text.loader import RankedTokenizer
+from halo.data.preprocessed.ranked_text.pipeline import ranked_split
+from halo.data.preprocessed.ranked_text.source import ParquetSource, materialize
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
 from halo.data.vlm_render import (
     VLM_GRID_COLUMNS,
@@ -215,8 +218,8 @@ def _bake_labels(
 
 
 def tokenize_dataset(
-    dataset: Dataset,
-    tokenizer: PreTrainedTokenizer,
+    dataset: Dataset | ParquetSource,
+    tokenizer: PreTrainedTokenizer | RankedTokenizer,
     config: PreprocessingConfig,
     split_name: str = "train",
     *,
@@ -225,6 +228,10 @@ def tokenize_dataset(
     """Input_ids and attention_mask, plus labels under ``train_on_completions_only``; resolves unset terminators.
     Refuses ``reasoning_effort_field`` under a template that renders no level, as run setup does, since a run training
     the baked rows renders none of them."""
+    ranked = ranked_split(dataset, tokenizer, config, split_name)
+    if ranked is not None:
+        return ranked
+    dataset, tokenizer = materialize(dataset, tokenizer)
     reject_unrendered_reasoning_effort(tokenizer, config.reasoning_effort_field)
     tokenizer = resolve_tokenizer_backend(tokenizer, config.tokenizer_backend)
     if config.mode != "text" and eos_token_ids is None:

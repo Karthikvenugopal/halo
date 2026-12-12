@@ -391,6 +391,16 @@ def coordinated_dataset_operation(
     return result
 
 
+def dataset_map_scratch() -> str | None:
+    """The current single-process offline map's temporary storage, if any."""
+    return _scratch_cache_dir
+
+
+def packing_batch_rows() -> int:
+    """Return the TRL document window shared with the offline streaming path."""
+    return _PACK_BATCH_ROWS
+
+
 @contextlib.contextmanager
 def scratch_dataset_maps(staging_dir: str):
     """Every map inside the block writes under ``staging_dir``, removed on exit, including maps that would otherwise

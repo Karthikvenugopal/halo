@@ -1,0 +1,15 @@
+{
+  "eos": 11,
+  "family": 2,
+  "files": {
+    "config.json": "a3827a0f5e311547b40943dc081e3ff2f8a277466e8c1a3df2291e8db8a7617c",
+    "special_tokens_map.json": "e9435fefd6d838fd9fcbbc44b97a8e3ff322be7f6dfb7e4fd2468586574bb52b",
+    "tokenizer.json": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+    "tokenizer_config.json": "10f93eabcb9b1602fbb991d6308e787ce1df28ee9cd7a1c6d1e8c3f338b957bc"
+  },
+  "grammar": "a49ff83318ae3e649c00159a63f69f38afbfb9031da274b8902500785a4d6607",
+  "pad": 11,
+  "reachable": 129816,
+  "source_merges": 269443,
+  "vocab_size": 131072
+}
