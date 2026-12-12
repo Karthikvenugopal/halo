@@ -234,11 +234,29 @@ struct Encoder {
     Id* ordinary(Ptr p, Ptr end, Id* dst) {
         if (p == end) return dst;
         if (normalize) {
-            normalized.resize(4 * size_t(end-p) + 16);
-            const auto n = normalize(p, size_t(end-p), normalized.data(), normalized.size());
-            require(n >= 0 && size_t(n) <= normalized.size());
-            p = normalized.data();
-            end = p + n;
+            // An ASCII starter can never be the second member of a canonical
+            // composition. The last such starter before a risky scalar and the
+            // next one after it therefore delimit an independent NFC interval.
+            Ptr left=end,right=p,starter=p;
+            for (Ptr q=p; q<end; q+=width(*q)) {
+                if (*q < 128) starter=q;
+                else if (flags(q) & check_nfc) {
+                    if (left==end) left=starter;
+                    right=q+width(*q);
+                }
+            }
+            if (left!=end) {
+                while (right!=end && *right >= 128) ++right;
+                const auto prefix=size_t(left-p), suffix=size_t(end-right);
+                normalized.resize(prefix+4*size_t(right-left)+16+suffix);
+                std::memcpy(normalized.data(),p,prefix);
+                const size_t cap=normalized.size()-prefix-suffix;
+                const auto n = normalize(left,size_t(right-left),normalized.data()+prefix,cap);
+                require(n>=0 && size_t(n)<=cap);
+                std::memcpy(normalized.data()+prefix+n,right,suffix);
+                p=normalized.data();
+                end=p+prefix+size_t(n)+suffix;
+            }
         }
         if (limit-dst < end-p) throw std::length_error("Need more output");
         available = end;

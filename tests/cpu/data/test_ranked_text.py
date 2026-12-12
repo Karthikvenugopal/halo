@@ -188,3 +188,14 @@ def test_stable_bfd_matches_trl_across_pages(gemma, width):
         want = _pack_bfd(rows, width, on_seq_length_overflow="truncate")
         assert batch.to_pydict() == want.to_pydict()
     assert len(packed) == 4
+
+
+def test_qwen_normalization_is_stable_at_ascii_starters():
+    enc = Encoder(loader._LIBRARY, loader._DIRECTORY / "qwen")
+    pad = "a word and more text " * 37
+    for prefix in ("", pad, "α" + pad, "<|endoftext|>"):
+        for suffix in ("", pad, "漢" + pad, "<|endoftext|>"):
+            a = prefix + "e\u0301 hello A\u030a" + suffix
+            b = prefix + "é hello Å" + suffix
+            left, right = enc.encode(pa.array([a, b])).to_pylist()
+            assert left == right

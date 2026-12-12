@@ -18,7 +18,7 @@ from halo.env import env_flag
 logger = logging.getLogger(__name__)
 _DIRECTORY = Path(__file__).parent
 _LIBRARY = _DIRECTORY / "linux-x86_64.so"
-_LIBRARY_SHA256 = "10fd85c1bfbc1f118c91fcaa8cf1112cb4bd83ab85aa6affa0d49855e667beb6"
+_LIBRARY_SHA256 = "2b90d798f3fcee4e61535d2969c19a6f266c9b4c04ff0e25b33779c03be4efc4"
 _TOKENIZER_FILES = (
     "tokenizer.json",
     "tokenizer_config.json",
