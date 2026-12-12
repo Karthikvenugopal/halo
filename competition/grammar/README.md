@@ -10,6 +10,8 @@ For a retained production A B → C, put the pair (last terminal of A, first ter
 
 For byte-level tokenizers the first boundaries instead come from the pretokenizer. On its plain ASCII sublanguage a letter can continue a word, a prefix space or a lone prefix punctuation mark. For Tekken a lowercase-to-uppercase transition starts another word. Punctuation continues punctuation or a prefix space. The scanner emits only complete pieces before a control byte, non-ASCII scalar, doubled space or Qwen apostrophe. The unfinished piece starts again in the exact recognizer. NFC runs after literal-token recognition. A combining mark or a non-Yes normalization quick check sends the affected region through the pinned normalizer. Include the preceding ASCII starter, if any, and continue to the next ASCII starter after the last potential change. No ASCII scalar has a nonzero combining class or composes backwards. The two outside portions are already normalized and the joins at those starters cannot change them.
 
+The three o200k-style dictionaries share a recognizer, while each keeps its own IDs, specials and productions. An optional contraction belongs to the preceding word. Numbers are grouped into runs of up to three Unicode number scalars. The ASCII scan hands a piece containing an apostrophe or digit back to the exact recognizer before emitting a boundary for that piece. The three tokenizers preserve decomposed input.
+
 A lookup compares both the length and the exact bytes of a derived spelling. A hit consumes an entire independent piece. On a miss the original priority order is replayed. Large pieces use a heap with stale edge checks. This avoids relying on greedy longest-prefix selection or the assumption that merge priorities increase along the derivation.
 
 ## How to reproduce the build
@@ -22,6 +24,9 @@ Use the competition's Blackwell 1.3.0 image and the checked-in source. The measu
 | qwen | [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | `cdbee75f17c01a7cc42f958dc650907174af0554` | [Apache 2.0](Apache-2.0.txt) |
 | mistral | [Mistral Small 4](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) | `a11f36bebf709121056b1dbcc943d1c6afbe494d` | [Apache 2.0](Apache-2.0.txt) |
 | nemotron | [NVIDIA Nemotron 3.5 Lightning](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) | `a9904d24bcc1d289a1950fa9d2b978c47cf903b9` | [OpenMDW 1.1](OpenMDW-1.1.txt) |
+| gptoss | [OpenAI gpt-oss 20B](https://huggingface.co/openai/gpt-oss-20b) | `6cee5e81ee83917806bbde320786a8fb61efebee` | [Apache 2.0](Apache-2.0.txt) |
+| inkling | [Thinking Machines Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) | `885d78bfca61a7e9a498e33cfa7ad35850533b8c` | [Apache 2.0](Apache-2.0.txt) |
+| glimmer | [Meta Muse Glimmer 30B](https://huggingface.co/meta-models/Muse-Glimmer-30B) | `1297fd7dfeac4598948a5d15886968435c81c2b7` | [Apache 2.0](Apache-2.0.txt) |
 
 These binary graphs are modified representations of the respective tokenizer dictionaries. Each contains the family, scalar or byte alphabet, class runs, reachable productions, literal tokens and any direct matches. Only a matching tokenizer/config digest can select it. The source spellings, labels, repeats, and token IDs of training rows are never stored. The Python and C++ implementations here are new. The Parquet view reuses the author's earlier footer and file identity checks.
 

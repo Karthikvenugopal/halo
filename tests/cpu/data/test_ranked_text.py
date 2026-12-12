@@ -199,3 +199,17 @@ def test_qwen_normalization_is_stable_at_ascii_starters():
             b = prefix + "é hello Å" + suffix
             left, right = enc.encode(pa.array([a, b])).to_pylist()
             assert left == right
+
+
+@pytest.mark.parametrize(
+    ("directory", "expected"),
+    [
+        ("gptoss", [[854, 6090], [7633, 19354, 4388], [68, 13430], [75486, 4622]]),
+        ("inkling", [[363, 6, 359], [70904, 81554, 68706], [108114], [39618, 2687]]),
+        ("glimmer", [[900, 8961], [7235, 19596, 4293], [81, 7908], [78162, 5460]]),
+    ],
+)
+def test_o200k_contractions_numbers_and_case(directory, expected):
+    enc = Encoder(loader._LIBRARY, loader._DIRECTORY / directory)
+    values = pa.array(["we'll", "12345678", "e\u0301", "FooBar"])
+    assert enc.encode(values).to_pylist() == expected

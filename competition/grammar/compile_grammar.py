@@ -16,6 +16,7 @@ from transformers import AutoTokenizer
 GEMMA = 0
 QWEN = 1
 TEKKEN = 2
+O200K = 3
 QWEN_PATTERN = (
     r"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"
 )
@@ -23,6 +24,10 @@ TEKKEN_PATTERN = (
     r"[^\r\n\p{L}\p{N}]?[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]*[\p{Ll}\p{Lm}\p{Lo}\p{M}]+|"
     r"[^\r\n\p{L}\p{N}]?[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]+[\p{Ll}\p{Lm}\p{Lo}\p{M}]*|"
     r"\p{N}| ?[^\s\p{L}\p{N}]+[\r\n/]*|\s*[\r\n]+|\s+(?!\S)|\s+"
+)
+_CONTRACTION = r"(?i:'s|'t|'re|'ve|'m|'ll|'d)?"
+O200K_PATTERN = TEKKEN_PATTERN.replace("]+|", "]+" + _CONTRACTION + "|", 1).replace(
+    r"]*|\p{N}|", "]*" + _CONTRACTION + r"|\p{N}{1,3}|", 1
 )
 UCD_SHA = {
     "DerivedNormalizationProps.txt": "02d8e12cea7c61a9f3cc5fbf8eaceadf8da23fe83d60c64cf647088830b810cc",
@@ -60,6 +65,8 @@ def identify(spec):
     require(split["behavior"] == "Isolated" and not split["invert"] and split["type"] == "Split", "Unknown split")
     if split["pattern"] == {"Regex": QWEN_PATTERN} and norm == {"type": "NFC"}:
         return QWEN
+    if split["pattern"] == {"Regex": O200K_PATTERN} and norm is None:
+        return O200K
     require(split["pattern"] == {"Regex": TEKKEN_PATTERN} and norm is None, "Unknown byte-level expression")
     return TEKKEN
 
@@ -144,7 +151,7 @@ def compile_model(directory, out, ucd):
     spec = json.loads(tok.backend_tokenizer.to_str())
     kind = identify(spec)
     model = spec["model"]
-    require(model.get("ignore_merges", False) == (kind == TEKKEN), "Unexpected whole-piece rule")
+    require(model.get("ignore_merges", False) == (kind in (TEKKEN, O200K)), "Unexpected whole-piece rule")
     vocab = model["vocab"]
     require(len(set(vocab.values())) == len(vocab) and set(vocab.values()) == set(range(len(vocab))), "Sparse IDs")
     require(
@@ -173,7 +180,7 @@ def compile_model(directory, out, ucd):
         classes = unicode_flags(ucd if kind == QWEN else None)
     joins = reachable_rules(vocab, model["merges"])
     direct = []
-    if kind == TEKKEN:
+    if kind in (TEKKEN, O200K):
         # Direct matches precede BPE even if no sequence of merges could produce the piece.
         derived = set(byte_ids) | {x[2] for x in joins}
         reverse = {s: b for b, s in enumerate(byte_symbols())}

@@ -16,7 +16,7 @@ namespace ranked_text {
 using Byte = uint8_t;
 using Id = uint32_t;
 constexpr Id missing = UINT32_MAX;
-enum Family : Id { gemma, qwen, tekken };
+enum Family : Id { gemma, qwen, tekken, o200k };
 enum Flags : Byte { upper = 1, lower = 2, letter = 4, number = 8, space = 16, folded_s = 32, check_nfc = 64 };
 
 inline void require(bool ok) {
@@ -102,7 +102,7 @@ struct Grammar {
     explicit Grammar(Reader r) {
         require(r.read() == 0x31475042);
         const Id kind = r.read();
-        require(kind <= tekken);
+        require(kind <= o200k);
         family = Family(kind);
         vocab = r.read();
         eos = r.read();
@@ -167,7 +167,7 @@ struct Grammar {
         for (Id i = 0; i < unmerged; ++i) {
             Id id = r.read();
             auto s = r.text();
-            require(id < vocab && family == tekken);
+            require(id < vocab && (family == tekken || family == o200k));
             direct_lead[Byte(s.front())] = true;
             direct.emplace(std::move(s),id);
         }

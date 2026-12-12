@@ -30,8 +30,8 @@ struct Block {
             m.high = bits(v);
         } else {
             m.unusual = bits(_mm256_cmpgt_epi8(splat(32),v));  // control or non-ASCII
-            if constexpr (family == qwen) m.quote = eq('\'');
-            if constexpr (family == tekken) m.capital = range(v,'A','Z');
+            if constexpr (family != tekken) m.quote = eq('\'');
+            if constexpr (family != qwen) m.capital = range(v,'A','Z');
         }
 #else
         for (int i = 0; i < 32; ++i) {
@@ -63,12 +63,13 @@ struct Block {
         // Only the plain ASCII sublanguage. The scalar recognizer owns any
         // unfinished piece touching the first exceptional byte, including its prefix.
         Id stop = unusual | (blank & (blank << 1));
-        if constexpr (family == qwen) stop |= quote;
+        if constexpr (family != tekken) stop |= quote;
+        if constexpr (family == o200k) stop |= digit;
         const Id valid = (stop & (0u-stop)) - 1u;
         const Id punct = ~(alpha | digit | blank);
         const Id new_punct = punct & ~((punct | blank) << 1);
         Id in_word = alpha & ((alpha | blank | new_punct) << 1);
-        if constexpr (family == tekken) in_word &= ~(capital & ((alpha & ~capital) << 1));
+        if constexpr (family != qwen) in_word &= ~(capital & ((alpha & ~capital) << 1));
         const Id in_punct = punct & ((punct | blank) << 1);
         return valid & ~(in_word | in_punct | 1u);
     }

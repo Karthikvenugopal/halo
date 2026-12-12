@@ -164,26 +164,42 @@ struct Encoder {
         }
     }
 
-    template<bool is_qwen>
-    Ptr split(Ptr p, Ptr end) const {
-        if constexpr (is_qwen) {
-            if (*p == '\'' && end - p >= 2) {
-                const int a = p[1] | 32;
-                if ((flags(p+1) & folded_s) || a == 't' || a == 'm' || a == 'd') return p+1+width(p[1]);
-                if (end - p >= 3 && (((a == 'r' || a == 'v') && (p[2] | 32) == 'e') ||
-                                      (a == 'l' && (p[2] | 32) == 'l'))) return p + 3;
-            }
+    Ptr contraction(Ptr p, Ptr end) const {
+        if (p != end && *p == '\'' && end - p >= 2) {
+            const int a = p[1] | 32;
+            if ((flags(p+1) & folded_s) || a == 't' || a == 'm' || a == 'd') return p+1+width(p[1]);
+            if (end - p >= 3 && (((a == 'r' || a == 'v') && (p[2] | 32) == 'e') ||
+                                  (a == 'l' && (p[2] | 32) == 'l'))) return p + 3;
         }
+        return p;
+    }
+
+    template<Family type>
+    Ptr split(Ptr p, Ptr end) const {
+        constexpr bool is_qwen = type == qwen;
+        if constexpr (is_qwen) {
+            Ptr closer = contraction(p,end);
+            if (closer != p) return closer;
+        }
+        auto finish = [&](Ptr q) {
+            if constexpr (type == o200k) return contraction(q,end);
+            return q;
+        };
         const Byte f = flags(p);
         Ptr after = p + width(*p);
-        if (f & number) return after;
+        if (f & number) {
+            if constexpr (type == o200k) {
+                for (int i=1; i<3 && after!=end && (flags(after)&number); ++i) after += width(*after);
+            }
+            return after;
+        }
         if (!(f & letter) && !newline(*p)) {
             const Ptr hit = word_end<is_qwen>(after,end);
-            if (hit != after) return hit;
+            if (hit != after) return finish(hit);
         }
         if (f & (is_qwen ? letter : (upper|lower))) {
             const Ptr hit = word_end<is_qwen>(p,end);
-            if (hit != p) return hit;
+            if (hit != p) return finish(hit);
         }
         Ptr q = p + (*p == ' ');
         if (q != end && !(flags(q) & (space|letter|number))) {
@@ -203,9 +219,8 @@ struct Encoder {
         return (q == end || last == p) ? q : last;
     }
 
-    template<bool is_qwen>
+    template<Family type>
     Id* byte_level(Ptr p, Ptr end, Id* dst) {
-        constexpr Family type = is_qwen ? qwen : tekken;
         while (end-p >= 32) {
             const Ptr base = p;
             const Block block = Block::scan<type>(base);
@@ -218,13 +233,13 @@ struct Encoder {
                     cuts &= cuts - 1;
                 } while (cuts);
             } else {
-                Ptr q = split<is_qwen>(p,end);
+                Ptr q = split<type>(p,end);
                 dst = piece<false>(p,q,dst);
                 p = q;
             }
         }
         while (p != end) {
-            Ptr q = split<is_qwen>(p,end);
+            Ptr q = split<type>(p,end);
             dst = piece<false>(p,q,dst);
             p = q;
         }
@@ -261,8 +276,9 @@ struct Encoder {
         if (limit-dst < end-p) throw std::length_error("Need more output");
         available = end;
         if (g.family == gemma) return sentence(p,end,dst);
-        if (g.family == qwen) return byte_level<true>(p,end,dst);
-        return byte_level<false>(p,end,dst);
+        if (g.family == qwen) return byte_level<qwen>(p,end,dst);
+        if (g.family == o200k) return byte_level<o200k>(p,end,dst);
+        return byte_level<tekken>(p,end,dst);
     }
 
     Id* encode(Ptr start, Ptr end, Id* dst) {
