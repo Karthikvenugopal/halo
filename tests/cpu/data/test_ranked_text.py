@@ -213,3 +213,7 @@ def test_o200k_contractions_numbers_and_case(directory, expected):
     enc = Encoder(loader._LIBRARY, loader._DIRECTORY / directory)
     values = pa.array(["we'll", "12345678", "e\u0301", "FooBar"])
     assert enc.encode(values).to_pylist() == expected
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
