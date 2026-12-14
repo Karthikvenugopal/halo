@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "provider": "Firecrawl Cloud",
+  "search": {
+    "endpoint": "/v2/search",
+    "keyless": true,
+    "fetched_at": "2026-12-06T05:57:55+00:00",
+    "status": 200,
+    "query": "site:gemma.ai/get-started Gemma 4 prompt formatting control tokens function calling thinking",
+    "include_domains": [
+      "gemma.ai"
+    ],
+    "response_sha256": "a2ddebd74f2fb3d38ae1091fa7b0d03f80b4c2401c747bbcdea0e0d95807ad68",
+    "results_returned": 5,
+    "accepted_sources": [
+      {
+        "id": "gemma-prompt-formatting",
+        "rank": 1,
+        "url": "https://gemma.ai/get-started/prompt-formatting/"
+      },
+      {
+        "id": "gemma-function-calling",
+        "rank": 2,
+        "url": "https://gemma.ai/get-started/capabilities/function-calling/"
+      },
+      {
+        "id": "gemma-thinking",
+        "rank": 3,
+        "url": "https://gemma.ai/get-started/capabilities/thinking/"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "endpoint": "/v2/scrape",
+      "keyless": true,
+      "fetched_at": "2026-12-06T05:57:59+00:00",
+      "status": 200,
+      "id": "gemma-prompt-formatting",
+      "requested_url": "https://gemma.ai/get-started/prompt-formatting/",
+      "selection": "search",
+      "requested_formats": [
+        "markdown",
+        "html"
+      ],
+      "response_sha256": "f1faa9254d6464a74333a23395a43cc533b1380f24c26fbdc0bc006efedecbea",
+      "source_url": "https://gemma.ai/get-started/prompt-formatting/#whats-next",
+      "status_code": 200,
+      "content_sha256": "66345f9bcc2018019aadf10f686d3f766123c25ab63d60964012dade2dc12042",
+      "html_sha256": "b1b2c29e864636a44e5b22e44cc1871da51de0e04423fd1226fe23aeff1f76c0"
+    },
+    {
+      "endpoint": "/v2/scrape",
+      "keyless": true,
+      "fetched_at": "2026-12-06T05:57:59+00:00",
+      "status": 200,
+      "id": "gemma-function-calling",
+      "requested_url": "https://gemma.ai/get-started/capabilities/function-calling/",
+      "selection": "search",
+      "requested_formats": [
+        "markdown",
+        "html"
+      ],
+      "response_sha256": "653a8f2e74167f8cba4d537751de4fb5967190814a837121406a279fdbb196cb",
+      "source_url": "https://gemma.ai/get-started/capabilities/function-calling/",
+      "status_code": 200,
+      "content_sha256": "caed27a39e12121fc51e2637c34224cc495eb1499885734111939243d8285d60",
+      "html_sha256": "4858ac613291b8f6d9fbb057c0a2cec27a4ebed170ea3b5103f5d8765a2a9128"
+    }
+  ],
+  "documents": [
+    {
+      "id": "gemma-prompt-formatting",
+      "group": "gemma-controls",
+      "url": "https://gemma.ai/get-started/prompt-formatting/",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/google-gemma/docs/blob/main/LICENSE",
+      "attribution": "Google Gemma documentation contributors",
+      "content_sha256": "66345f9bcc2018019aadf10f686d3f766123c25ab63d60964012dade2dc12042",
+      "html_sha256": "b1b2c29e864636a44e5b22e44cc1871da51de0e04423fd1226fe23aeff1f76c0"
+    },
+    {
+      "id": "gemma-function-calling",
+      "group": "gemma-tool-markup",
+      "url": "https://gemma.ai/get-started/capabilities/function-calling/",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/google-gemma/docs/blob/main/LICENSE",
+      "attribution": "Google Gemma documentation contributors",
+      "content_sha256": "caed27a39e12121fc51e2637c34224cc495eb1499885734111939243d8285d60",
+      "html_sha256": "4858ac613291b8f6d9fbb057c0a2cec27a4ebed170ea3b5103f5d8765a2a9128"
+    }
+  ]
+}

@@ -1,45 +1,31 @@
-# Submission
+# Ranked text for Mistral Small 4
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**opt-mistral** · data-processing · Modal and Firecrawl · Team lead: @Karthikvenugopal
 
-## Track
+`mistralai/Mistral-Small-4-119B-2603` · `mistral-small-4-data-processing-cpu16` · [Public branch opt-mistral](https://github.com/Karthikvenugopal/halo/tree/opt-mistral) · [Writeup](https://huggingface.co/spaces/karthikvenugopal/halo-ranked-text-mistral)
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What changed
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+A compiler removes unreachable byte-pair merges using the fact that a joined interval has never lost either endpoint. The encoder uses exact spelling lookups and moves a pair early only when both edges and the new product are safe. Independent Parquet readers feed an ordered best-fit packer. A single Arrow writer stages the training split while later pages are being encoded.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The whole sample went from **4,682.1 to 284,900.3 rows/s** (60.85×) on 16 pinned CPUs. The clock includes tokenization, packing and writing the training artifact. Halo used 100,000 FineWeb-Edu sample-10BT documents, one discarded warm-up and three interleaved cold runs per side. The row has no training seed or GPU batch. All four reference checks passed. [Measurements](evidence/report.txt)
 
-## How to reproduce
+## Reproduce
+
+Inside the Halo 1.3.0 Blackwell image, run from this checkout or the stock base. The reference uses CPUs only and the template records one GPU. Allow 2.47 minutes for the measured candidate with an empty cache.
 
 ```bash
-# the one command from run.command in submission.yaml
+HALO_RANKED_TEXT=1 python scripts/benchmarks/reference/compare.py measure mistral-small-4-data-processing-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Sources and limits
 
-## What it builds on
+The [build notes](grammar/README.md) and [validation notes](validation/README.md) credit the tokenizer dictionaries, Halo, FineWeb-Edu, Unicode, Arrow, earlier prototypes and research. All sources are listed in [the manifest](submission.yaml).
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+Opt-in packed raw text on Linux x86-64-v3 with an exact tokenizer match. Chat, multimodal and incompatible configurations keep the ordinary path. Boot time and output checks reduce the whole-launch gain. Training on this model was not the reference workload.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @Karthikvenugopal, 2026-12-03

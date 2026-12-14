@@ -1,0 +1,35 @@
+[compare] scratch root /tmp/experiment/cache (from --root)
+[compare] mistral-small-4-tokenization-cpu16: 6 measured launches and 2 discarded warm-up launches, each a cold tokenization run over the whole sample on 16 pinned CPUs. A launch an earlier run of the same base, head and kit finished is read back.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+{
+ "repo": "HuggingFaceFW/fineweb-edu",
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "file": "sample/10BT/000_00000.parquet",
+ "rows": 100000,
+ "columns": [
+  "id",
+  "text"
+ ],
+ "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+ "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+}
+
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 11 files:  91%|█████████ | 10/11 [00:00<00:00, 39.87it/s]
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 43.52it/s]
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /tmp/experiment/reference/sample/warm-up-head
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /tmp/experiment/reference/sample/warm-up-base
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /tmp/experiment/reference/sample/base-1
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /tmp/experiment/reference/sample/head-1
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /tmp/experiment/reference/sample/head-2
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /tmp/experiment/reference/sample/base-2
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /tmp/experiment/reference/sample/base-3
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /tmp/experiment/reference/sample/head-3
+mistral-small-4-tokenization-cpu16: base f08583f65e4b, head f6589c07b5bf
+CPU only: 16 map workers on CPUs 0-15
+point                   base text-tokens/s  head text-tokens/s  speedup  checks
+whole sample                   6,609,983.2       457,510,173.7   69.215  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 69.215 (+6821.5%, 1 points outside noise)
+[compare] wrote /tmp/experiment/reference/result.json
