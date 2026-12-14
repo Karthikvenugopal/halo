@@ -1,0 +1,337 @@
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+[INFO|configuration_utils.py:1035] 2026-12-14 01:06:11,832 >> loading configuration file /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 01:06:11,838 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+2026-12-14 01:06:11,839 INFO ============================================================
+2026-12-14 01:06:11,839 INFO Dataset Preprocessing (Text SFT)
+2026-12-14 01:06:11,839 INFO ============================================================
+2026-12-14 01:06:11,839 INFO Input: /tmp/experiment/reference/sample/head-1/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+2026-12-14 01:06:11,839 INFO Output: /tmp/experiment/reference/sample/head-1/output/prepared (type: local)
+2026-12-14 01:06:11,839 INFO Model: /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+2026-12-14 01:06:11,839 INFO Max length: 4096
+2026-12-14 01:06:11,839 INFO Pack sequences: True
+2026-12-14 01:06:11,839 INFO Num shards: 1
+2026-12-14 01:06:11,839 INFO ============================================================
+2026-12-14 01:06:11,839 INFO Loading tokenizer from /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+2026-12-14 01:06:11,908 INFO Loaded ranked text grammar for /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with 236335 reachable joins
+2026-12-14 01:06:11,908 INFO Loading dataset from /tmp/experiment/reference/sample/head-1/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+2026-12-14 01:06:11,909 INFO   train: 100000 examples, columns: ['id', 'text']
+2026-12-14 01:06:11,909 INFO Processing dataset into /tmp/experiment/reference/sample/head-1/output/prepared.halo-staging
+2026-12-14 01:06:11,909 INFO Tokenizing train with ranked text (15 readers and 1 packers)
+2026-12-14 01:06:12,203 INFO Filtered out 0/100000 examples (0.0%) rejected during tokenization of 'train'
+2026-12-14 01:06:12,204 INFO Saved metadata to /tmp/experiment/reference/sample/head-1/output/prepared.halo-staging/metadata.json
+2026-12-14 01:06:12,204 INFO ============================================================
+2026-12-14 01:06:12,204 INFO Preprocessing Complete
+2026-12-14 01:06:12,204 INFO ============================================================
+2026-12-14 01:06:12,204 INFO Train examples: 22159
+2026-12-14 01:06:12,204 INFO Test examples: 0
+2026-12-14 01:06:12,204 INFO Num shards: 1
+2026-12-14 01:06:12,204 INFO Packed: True
+2026-12-14 01:06:12,204 INFO ============================================================
+2026-12-14 01:06:12,204 INFO Saved to /tmp/experiment/reference/sample/head-1/output/prepared
+2026-12-14 01:06:12,205 INFO Done!
+2026-12-14 01:06:13,652 INFO Loading tokenizer from /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+2026-12-14 01:06:13,710 INFO Loaded ranked text grammar for /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with 236335 reachable joins
+[INFO|configuration_utils.py:1035] 2026-12-14 01:06:13,711 >> loading configuration file /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 01:06:13,717 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[preparation] RESULT {"input_rows_per_second": 263157.8947368421, "content_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1", "workers": 16}

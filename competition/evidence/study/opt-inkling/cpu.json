@@ -1,0 +1,310 @@
+{
+  "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+  "control": {
+    "eligible": 5,
+    "example": {
+      "candidate": [
+        145054,
+        145044
+      ],
+      "control": [
+        69067,
+        28
+      ],
+      "control_trace": [
+        {
+          "id": 145054,
+          "left": "*",
+          "operation": "early",
+          "priority": 144751,
+          "product": "**",
+          "right": "*"
+        },
+        {
+          "id": 69067,
+          "left": "**",
+          "operation": "ordered",
+          "priority": 68801,
+          "product": "***",
+          "right": "*"
+        }
+      ],
+      "ordered_trace": [
+        {
+          "id": 145044,
+          "left": "*",
+          "operation": "ordered",
+          "priority": 144741,
+          "product": "*=",
+          "right": "="
+        },
+        {
+          "id": 145054,
+          "left": "*",
+          "operation": "ordered",
+          "priority": 144751,
+          "product": "**",
+          "right": "*"
+        }
+      ],
+      "reference": [
+        145054,
+        145044
+      ],
+      "smaller_failures": 0,
+      "text": "***="
+    },
+    "proposals": 5,
+    "rejected": 4,
+    "rejected_inputs_sha256": "cd2f7495a4969031a934ed6b019c56780f0849639bd9f13dc5bc4d626f16cee1",
+    "reversals": 110,
+    "rules": 199405,
+    "witnesses": [
+      {
+        "candidate": [
+          145054,
+          145044
+        ],
+        "control": [
+          69067,
+          28
+        ],
+        "control_trace": [
+          {
+            "id": 145054,
+            "left": "*",
+            "operation": "early",
+            "priority": 144751,
+            "product": "**",
+            "right": "*"
+          },
+          {
+            "id": 69067,
+            "left": "**",
+            "operation": "ordered",
+            "priority": 68801,
+            "product": "***",
+            "right": "*"
+          }
+        ],
+        "ordered_trace": [
+          {
+            "id": 145044,
+            "left": "*",
+            "operation": "ordered",
+            "priority": 144741,
+            "product": "*=",
+            "right": "="
+          },
+          {
+            "id": 145054,
+            "left": "*",
+            "operation": "ordered",
+            "priority": 144751,
+            "product": "**",
+            "right": "*"
+          }
+        ],
+        "reference": [
+          145054,
+          145044
+        ],
+        "smaller_failures": 0,
+        "text": "***="
+      },
+      {
+        "candidate": [
+          145041,
+          145026
+        ],
+        "control": [
+          68070,
+          29
+        ],
+        "control_trace": [
+          {
+            "id": 145041,
+            "left": "-",
+            "operation": "early",
+            "priority": 144738,
+            "product": "--",
+            "right": "-"
+          },
+          {
+            "id": 68070,
+            "left": "--",
+            "operation": "ordered",
+            "priority": 67804,
+            "product": "---",
+            "right": "-"
+          }
+        ],
+        "ordered_trace": [
+          {
+            "id": 145026,
+            "left": "-",
+            "operation": "ordered",
+            "priority": 144723,
+            "product": "->",
+            "right": ">"
+          },
+          {
+            "id": 145041,
+            "left": "-",
+            "operation": "ordered",
+            "priority": 144738,
+            "product": "--",
+            "right": "-"
+          }
+        ],
+        "reference": [
+          145041,
+          145026
+        ],
+        "text": "--->"
+      },
+      {
+        "candidate": [
+          145055,
+          145045
+        ],
+        "control": [
+          69984,
+          28
+        ],
+        "control_trace": [
+          {
+            "id": 145055,
+            "left": "/",
+            "operation": "early",
+            "priority": 144752,
+            "product": "//",
+            "right": "/"
+          },
+          {
+            "id": 69984,
+            "left": "//",
+            "operation": "ordered",
+            "priority": 69718,
+            "product": "///",
+            "right": "/"
+          }
+        ],
+        "ordered_trace": [
+          {
+            "id": 145045,
+            "left": "/",
+            "operation": "ordered",
+            "priority": 144742,
+            "product": "/=",
+            "right": "="
+          },
+          {
+            "id": 145055,
+            "left": "/",
+            "operation": "ordered",
+            "priority": 144752,
+            "product": "//",
+            "right": "/"
+          }
+        ],
+        "reference": [
+          145055,
+          145045
+        ],
+        "text": "///="
+      },
+      {
+        "candidate": [
+          145059,
+          145058
+        ],
+        "control": [
+          98416,
+          13
+        ],
+        "control_trace": [
+          {
+            "id": 145059,
+            "left": "?",
+            "operation": "early",
+            "priority": 144756,
+            "product": "??",
+            "right": "?"
+          },
+          {
+            "id": 98416,
+            "left": "??",
+            "operation": "ordered",
+            "priority": 98141,
+            "product": "???",
+            "right": "?"
+          }
+        ],
+        "ordered_trace": [
+          {
+            "id": 145058,
+            "left": "?",
+            "operation": "ordered",
+            "priority": 144755,
+            "product": "?.",
+            "right": "."
+          },
+          {
+            "id": 145059,
+            "left": "?",
+            "operation": "ordered",
+            "priority": 144756,
+            "product": "??",
+            "right": "?"
+          }
+        ],
+        "reference": [
+          145059,
+          145058
+        ],
+        "text": "???."
+      }
+    ]
+  },
+  "elapsed_s": 43.60122,
+  "grammar_sha256": "db9716380644b8bc5b242f8ae643a0724a4f9977988271dadb24bbb40331f730",
+  "model": "thinkingmachines/Inkling-2-Small",
+  "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+  "suites": {
+    "boundary": {
+      "cases": 59904,
+      "ids_sha256": "c3ce6ef613d1d7d43256bfe13f98ca9c06e8c56c2fd0a0d2c7ef0870095c78d3",
+      "input_sha256": "07897be3034c267c5c66e4223af466b90784d38fe9e5e4c32b2aa2a3f4731599",
+      "layouts": 2,
+      "token_ids": 1171320
+    },
+    "mixed": {
+      "cases": 78931,
+      "ids_sha256": "0b785cedd959d309583dc3f7ba5f71cf42d85d8362b098d3d5956e78adda3dab",
+      "input_sha256": "217e64034e39beec5927d24500d77e05ebb33a1c26d4e1bb6f3fe655eb332921",
+      "layouts": 2,
+      "token_ids": 1857880
+    },
+    "scalars": {
+      "cases": 1112064,
+      "ids_sha256": "d04283b656279a4a9f1f2ee6c8b30879f25c865731352e85012cc19702762c9e",
+      "input_sha256": "e92c2441f94f688e5612d05a95fe22a01a3d756c4727c054566d3423baef4b31",
+      "layouts": 2,
+      "token_ids": 13643401
+    },
+    "vocabulary": {
+      "cases": 200058,
+      "ids_sha256": "7c371cbc88d2f00de9b59c1534715a3c9f5b7e0210dd99c2e50463f24a4b2e60",
+      "input_sha256": "3a9a374577c0ddf43423476b61be6afffde0ff10ea8f348c5dc5ba63c6508a52",
+      "layouts": 2,
+      "token_ids": 200321
+    }
+  },
+  "versions": {
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "web": null
+}

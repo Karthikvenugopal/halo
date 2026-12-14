@@ -1,0 +1,506 @@
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+[INFO|configuration_utils.py:1035] 2026-12-14 01:07:46,261 >> loading configuration file /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 01:07:46,267 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+2026-12-14 01:07:46,268 INFO ============================================================
+2026-12-14 01:07:46,268 INFO Dataset Preprocessing (Text SFT)
+2026-12-14 01:07:46,268 INFO ============================================================
+2026-12-14 01:07:46,268 INFO Input: /tmp/experiment/reference/sample/base-3/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+2026-12-14 01:07:46,268 INFO Output: /tmp/experiment/reference/sample/base-3/output/prepared (type: local)
+2026-12-14 01:07:46,268 INFO Model: /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+2026-12-14 01:07:46,268 INFO Max length: 4096
+2026-12-14 01:07:46,268 INFO Pack sequences: True
+2026-12-14 01:07:46,268 INFO Num shards: 1
+2026-12-14 01:07:46,268 INFO ============================================================
+2026-12-14 01:07:46,269 INFO Loading tokenizer from /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+[INFO|configuration_utils.py:1035] 2026-12-14 01:07:46,269 >> loading configuration file /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 01:07:46,275 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+2026-12-14 01:07:48,456 INFO Tokenizer vocab size: 262144
+2026-12-14 01:07:48,456 INFO Pad token: <pad>
+2026-12-14 01:07:48,456 INFO EOS token: <eos>
+2026-12-14 01:07:48,456 INFO Loading dataset from /tmp/experiment/reference/sample/base-3/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+2026-12-14 01:07:48,456 INFO Loading dataset from local file: /tmp/experiment/reference/sample/base-3/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 100000 examples [00:01, 63970.87 examples/s]Generating train split: 100000 examples [00:01, 63558.58 examples/s]
+2026-12-14 01:07:50,270 INFO   train: 100000 examples
+2026-12-14 01:07:50,270 INFO     columns: ['id', 'text']
+2026-12-14 01:07:50,270 INFO Processing dataset into /tmp/experiment/reference/sample/base-3/output/prepared.halo-staging
+2026-12-14 01:07:50,270 INFO Tokenizing train split (100000 examples)...
+2026-12-14 01:07:51,567 INFO [map operation (tokenizing train)] Main (rank 0)...
+tokenizing train (num_proc=16):   0%|          | 0/100000 [00:00<?, ? examples/s]tokenizing train (num_proc=16):   0%|          | 21/100000 [00:01<2:26:02, 11.41 examples/s]tokenizing train (num_proc=16):   0%|          | 71/100000 [00:01<35:53, 46.40 examples/s]  tokenizing train (num_proc=16):   0%|          | 121/100000 [00:02<18:48, 88.54 examples/s]tokenizing train (num_proc=16):   0%|          | 259/100000 [00:02<06:56, 239.76 examples/s]tokenizing train (num_proc=16):   1%|          | 542/100000 [00:02<02:43, 609.85 examples/s]tokenizing train (num_proc=16):   1%|          | 852/100000 [00:02<01:36, 1032.32 examples/s]tokenizing train (num_proc=16):   1%|▏         | 1255/100000 [00:02<01:02, 1583.59 examples/s]tokenizing train (num_proc=16):   2%|▏         | 1675/100000 [00:02<00:45, 2139.20 examples/s]tokenizing train (num_proc=16):   2%|▏         | 2192/100000 [00:02<00:34, 2830.67 examples/s]tokenizing train (num_proc=16):   3%|▎         | 2795/100000 [00:02<00:27, 3574.26 examples/s]tokenizing train (num_proc=16):   3%|▎         | 3395/100000 [00:02<00:23, 4165.81 examples/s]tokenizing train (num_proc=16):   4%|▍         | 4090/100000 [00:02<00:19, 4885.28 examples/s]tokenizing train (num_proc=16):   5%|▍         | 4821/100000 [00:03<00:17, 5551.60 examples/s]tokenizing train (num_proc=16):   6%|▌         | 5622/100000 [00:03<00:15, 6178.57 examples/s]tokenizing train (num_proc=16):   6%|▋         | 6421/100000 [00:03<00:14, 6672.48 examples/s]tokenizing train (num_proc=16):   7%|▋         | 7289/100000 [00:03<00:12, 7175.95 examples/s]tokenizing train (num_proc=16):   8%|▊         | 8130/100000 [00:03<00:12, 7471.44 examples/s]tokenizing train (num_proc=16):   9%|▉         | 8892/100000 [00:03<00:12, 7423.79 examples/s]tokenizing train (num_proc=16):  10%|▉         | 9656/100000 [00:03<00:12, 7403.69 examples/s]tokenizing train (num_proc=16):  10%|█         | 10496/100000 [00:03<00:11, 7623.37 examples/s]tokenizing train (num_proc=16):  11%|█▏        | 11273/100000 [00:03<00:12, 7373.31 examples/s]tokenizing train (num_proc=16):  12%|█▏        | 12045/100000 [00:04<00:12, 7263.55 examples/s]tokenizing train (num_proc=16):  13%|█▎        | 12791/100000 [00:04<00:11, 7292.45 examples/s]tokenizing train (num_proc=16):  14%|█▎        | 13539/100000 [00:04<00:12, 7049.07 examples/s]tokenizing train (num_proc=16):  14%|█▍        | 14248/100000 [00:04<00:12, 6803.46 examples/s]tokenizing train (num_proc=16):  15%|█▍        | 14964/100000 [00:04<00:14, 5908.53 examples/s]tokenizing train (num_proc=16):  16%|█▌        | 15592/100000 [00:04<00:15, 5462.04 examples/s]tokenizing train (num_proc=16):  16%|█▌        | 16238/100000 [00:04<00:14, 5692.85 examples/s]tokenizing train (num_proc=16):  17%|█▋        | 16851/100000 [00:04<00:14, 5731.86 examples/s]tokenizing train (num_proc=16):  17%|█▋        | 17460/100000 [00:04<00:14, 5723.44 examples/s]tokenizing train (num_proc=16):  18%|█▊        | 18060/100000 [00:05<00:14, 5631.17 examples/s]tokenizing train (num_proc=16):  19%|█▊        | 18713/100000 [00:05<00:13, 5859.66 examples/s]tokenizing train (num_proc=16):  19%|█▉        | 19378/100000 [00:05<00:13, 6062.14 examples/s]tokenizing train (num_proc=16):  20%|██        | 20003/100000 [00:05<00:13, 5925.10 examples/s]tokenizing train (num_proc=16):  21%|██        | 20603/100000 [00:05<00:13, 5823.02 examples/s]tokenizing train (num_proc=16):  21%|██▏       | 21329/100000 [00:05<00:12, 6208.58 examples/s]tokenizing train (num_proc=16):  22%|██▏       | 22071/100000 [00:05<00:11, 6507.18 examples/s]tokenizing train (num_proc=16):  23%|██▎       | 22793/100000 [00:05<00:11, 6713.42 examples/s]tokenizing train (num_proc=16):  24%|██▎       | 23506/100000 [00:05<00:11, 6809.35 examples/s]tokenizing train (num_proc=16):  24%|██▍       | 24274/100000 [00:06<00:10, 7007.78 examples/s]tokenizing train (num_proc=16):  25%|██▌       | 25115/100000 [00:06<00:10, 7250.05 examples/s]tokenizing train (num_proc=16):  26%|██▌       | 25977/100000 [00:06<00:09, 7622.00 examples/s]tokenizing train (num_proc=16):  27%|██▋       | 26750/100000 [00:06<00:09, 7479.46 examples/s]tokenizing train (num_proc=16):  28%|██▊       | 27522/100000 [00:06<00:09, 7461.40 examples/s]tokenizing train (num_proc=16):  28%|██▊       | 28292/100000 [00:06<00:09, 7509.40 examples/s]tokenizing train (num_proc=16):  29%|██▉       | 29052/100000 [00:06<00:09, 7361.95 examples/s]tokenizing train (num_proc=16):  30%|██▉       | 29801/100000 [00:06<00:10, 6813.34 examples/s]tokenizing train (num_proc=16):  30%|███       | 30497/100000 [00:06<00:10, 6544.79 examples/s]tokenizing train (num_proc=16):  31%|███       | 31174/100000 [00:07<00:11, 6214.25 examples/s]tokenizing train (num_proc=16):  32%|███▏      | 31853/100000 [00:07<00:10, 6301.48 examples/s]tokenizing train (num_proc=16):  33%|███▎      | 32611/100000 [00:07<00:10, 6562.02 examples/s]tokenizing train (num_proc=16):  33%|███▎      | 33277/100000 [00:07<00:10, 6535.44 examples/s]tokenizing train (num_proc=16):  34%|███▍      | 33996/100000 [00:07<00:09, 6698.68 examples/s]tokenizing train (num_proc=16):  35%|███▍      | 34732/100000 [00:07<00:09, 6774.46 examples/s]tokenizing train (num_proc=16):  36%|███▌      | 35507/100000 [00:07<00:09, 6958.16 examples/s]tokenizing train (num_proc=16):  36%|███▋      | 36313/100000 [00:07<00:08, 7252.58 examples/s]tokenizing train (num_proc=16):  37%|███▋      | 37047/100000 [00:07<00:08, 7194.24 examples/s]tokenizing train (num_proc=16):  38%|███▊      | 37789/100000 [00:07<00:08, 7201.32 examples/s]tokenizing train (num_proc=16):  39%|███▊      | 38557/100000 [00:08<00:08, 7340.98 examples/s]tokenizing train (num_proc=16):  39%|███▉      | 39307/100000 [00:08<00:08, 7327.35 examples/s]tokenizing train (num_proc=16):  40%|████      | 40056/100000 [00:08<00:08, 7239.26 examples/s]tokenizing train (num_proc=16):  41%|████      | 40803/100000 [00:08<00:08, 7165.37 examples/s]tokenizing train (num_proc=16):  42%|████▏     | 41548/100000 [00:08<00:08, 7139.04 examples/s]tokenizing train (num_proc=16):  42%|████▏     | 42281/100000 [00:08<00:08, 7194.21 examples/s]tokenizing train (num_proc=16):  43%|████▎     | 43017/100000 [00:08<00:08, 6916.43 examples/s]tokenizing train (num_proc=16):  44%|████▍     | 43767/100000 [00:08<00:08, 6948.03 examples/s]tokenizing train (num_proc=16):  45%|████▍     | 44557/100000 [00:08<00:07, 7217.49 examples/s]tokenizing train (num_proc=16):  45%|████▌     | 45290/100000 [00:08<00:07, 7171.89 examples/s]tokenizing train (num_proc=16):  46%|████▌     | 46009/100000 [00:09<00:07, 6935.54 examples/s]tokenizing train (num_proc=16):  47%|████▋     | 46705/100000 [00:09<00:07, 6919.02 examples/s]tokenizing train (num_proc=16):  48%|████▊     | 47503/100000 [00:09<00:07, 7195.33 examples/s]tokenizing train (num_proc=16):  48%|████▊     | 48233/100000 [00:09<00:07, 7194.56 examples/s]tokenizing train (num_proc=16):  49%|████▉     | 48971/100000 [00:09<00:07, 7181.40 examples/s]tokenizing train (num_proc=16):  50%|████▉     | 49715/100000 [00:09<00:07, 7021.99 examples/s]tokenizing train (num_proc=16):  50%|█████     | 50442/100000 [00:09<00:07, 7005.59 examples/s]tokenizing train (num_proc=16):  51%|█████     | 51207/100000 [00:09<00:06, 7090.60 examples/s]tokenizing train (num_proc=16):  52%|█████▏    | 51920/100000 [00:09<00:06, 6976.06 examples/s]tokenizing train (num_proc=16):  53%|█████▎    | 52622/100000 [00:10<00:06, 6961.53 examples/s]tokenizing train (num_proc=16):  53%|█████▎    | 53321/100000 [00:10<00:06, 6846.95 examples/s]tokenizing train (num_proc=16):  54%|█████▍    | 54037/100000 [00:10<00:06, 6892.51 examples/s]tokenizing train (num_proc=16):  55%|█████▍    | 54728/100000 [00:10<00:06, 6612.78 examples/s]tokenizing train (num_proc=16):  56%|█████▌    | 55521/100000 [00:10<00:06, 6943.02 examples/s]tokenizing train (num_proc=16):  56%|█████▋    | 56288/100000 [00:10<00:06, 7151.60 examples/s]tokenizing train (num_proc=16):  57%|█████▋    | 57008/100000 [00:10<00:06, 7165.03 examples/s]tokenizing train (num_proc=16):  58%|█████▊    | 57802/100000 [00:10<00:05, 7333.25 examples/s]tokenizing train (num_proc=16):  59%|█████▊    | 58552/100000 [00:10<00:05, 7105.89 examples/s]tokenizing train (num_proc=16):  59%|█████▉    | 59280/100000 [00:10<00:05, 7119.44 examples/s]tokenizing train (num_proc=16):  60%|██████    | 60006/100000 [00:11<00:05, 6952.28 examples/s]tokenizing train (num_proc=16):  61%|██████    | 60711/100000 [00:11<00:05, 6903.38 examples/s]tokenizing train (num_proc=16):  61%|██████▏   | 61404/100000 [00:11<00:05, 6830.82 examples/s]tokenizing train (num_proc=16):  62%|██████▏   | 62284/100000 [00:11<00:05, 7275.40 examples/s]tokenizing train (num_proc=16):  63%|██████▎   | 63039/100000 [00:11<00:05, 7056.64 examples/s]tokenizing train (num_proc=16):  64%|██████▍   | 63766/100000 [00:11<00:05, 6746.08 examples/s]tokenizing train (num_proc=16):  64%|██████▍   | 64458/100000 [00:11<00:05, 6662.24 examples/s]tokenizing train (num_proc=16):  65%|██████▌   | 65270/100000 [00:11<00:04, 7025.88 examples/s]tokenizing train (num_proc=16):  66%|██████▌   | 65986/100000 [00:11<00:04, 6810.45 examples/s]tokenizing train (num_proc=16):  67%|██████▋   | 66701/100000 [00:12<00:04, 6825.01 examples/s]tokenizing train (num_proc=16):  67%|██████▋   | 67421/100000 [00:12<00:04, 6853.65 examples/s]tokenizing train (num_proc=16):  68%|██████▊   | 68140/100000 [00:12<00:04, 6871.37 examples/s]tokenizing train (num_proc=16):  69%|██████▉   | 68855/100000 [00:12<00:04, 6896.17 examples/s]tokenizing train (num_proc=16):  70%|██████▉   | 69551/100000 [00:12<00:04, 6732.56 examples/s]tokenizing train (num_proc=16):  70%|███████   | 70419/100000 [00:12<00:04, 7268.98 examples/s]tokenizing train (num_proc=16):  71%|███████   | 71150/100000 [00:12<00:04, 6956.52 examples/s]tokenizing train (num_proc=16):  72%|███████▏  | 71883/100000 [00:12<00:04, 6984.02 examples/s]tokenizing train (num_proc=16):  73%|███████▎  | 72607/100000 [00:12<00:03, 6976.89 examples/s]tokenizing train (num_proc=16):  73%|███████▎  | 73402/100000 [00:13<00:03, 7199.46 examples/s]tokenizing train (num_proc=16):  74%|███████▍  | 74145/100000 [00:13<00:03, 7264.37 examples/s]tokenizing train (num_proc=16):  75%|███████▍  | 74901/100000 [00:13<00:03, 7269.14 examples/s]tokenizing train (num_proc=16):  76%|███████▌  | 75657/100000 [00:13<00:03, 7326.47 examples/s]tokenizing train (num_proc=16):  76%|███████▋  | 76395/100000 [00:13<00:03, 7118.08 examples/s]tokenizing train (num_proc=16):  77%|███████▋  | 77124/100000 [00:13<00:03, 7018.94 examples/s]tokenizing train (num_proc=16):  78%|███████▊  | 77836/100000 [00:13<00:03, 6931.05 examples/s]tokenizing train (num_proc=16):  79%|███████▊  | 78655/100000 [00:13<00:02, 7265.07 examples/s]tokenizing train (num_proc=16):  79%|███████▉  | 79412/100000 [00:13<00:02, 7213.87 examples/s]tokenizing train (num_proc=16):  80%|████████  | 80141/100000 [00:13<00:02, 7071.27 examples/s]tokenizing train (num_proc=16):  81%|████████  | 80863/100000 [00:14<00:02, 6977.59 examples/s]tokenizing train (num_proc=16):  82%|████████▏ | 81616/100000 [00:14<00:02, 7031.44 examples/s]tokenizing train (num_proc=16):  82%|████████▏ | 82327/100000 [00:14<00:02, 6894.58 examples/s]tokenizing train (num_proc=16):  83%|████████▎ | 83039/100000 [00:14<00:02, 6728.22 examples/s]tokenizing train (num_proc=16):  84%|████████▍ | 83762/100000 [00:14<00:02, 6792.39 examples/s]tokenizing train (num_proc=16):  85%|████████▍ | 84536/100000 [00:14<00:02, 6984.38 examples/s]tokenizing train (num_proc=16):  85%|████████▌ | 85307/100000 [00:14<00:02, 7135.29 examples/s]tokenizing train (num_proc=16):  86%|████████▌ | 86043/100000 [00:14<00:01, 7117.78 examples/s]tokenizing train (num_proc=16):  87%|████████▋ | 86791/100000 [00:14<00:01, 7198.26 examples/s]tokenizing train (num_proc=16):  88%|████████▊ | 87520/100000 [00:15<00:01, 7190.27 examples/s]tokenizing train (num_proc=16):  88%|████████▊ | 88252/100000 [00:15<00:01, 6935.79 examples/s]tokenizing train (num_proc=16):  89%|████████▉ | 88984/100000 [00:15<00:01, 6889.79 examples/s]tokenizing train (num_proc=16):  90%|████████▉ | 89725/100000 [00:15<00:01, 6892.40 examples/s]tokenizing train (num_proc=16):  90%|█████████ | 90430/100000 [00:15<00:01, 6736.77 examples/s]tokenizing train (num_proc=16):  91%|█████████ | 91139/100000 [00:15<00:01, 6693.39 examples/s]tokenizing train (num_proc=16):  92%|█████████▏| 91829/100000 [00:15<00:01, 6059.39 examples/s]tokenizing train (num_proc=16):  92%|█████████▏| 92454/100000 [00:15<00:01, 5910.26 examples/s]tokenizing train (num_proc=16):  93%|█████████▎| 93080/100000 [00:15<00:01, 5942.10 examples/s]tokenizing train (num_proc=16):  94%|█████████▎| 93685/100000 [00:16<00:01, 5940.67 examples/s]tokenizing train (num_proc=16):  94%|█████████▍| 94342/100000 [00:16<00:00, 6048.78 examples/s]tokenizing train (num_proc=16):  95%|█████████▍| 94966/100000 [00:16<00:00, 6044.21 examples/s]tokenizing train (num_proc=16):  96%|█████████▌| 95575/100000 [00:16<00:00, 5709.97 examples/s]tokenizing train (num_proc=16):  96%|█████████▌| 96168/100000 [00:16<00:00, 5519.17 examples/s]tokenizing train (num_proc=16):  97%|█████████▋| 96724/100000 [00:16<00:00, 4993.53 examples/s]tokenizing train (num_proc=16):  97%|█████████▋| 97237/100000 [00:16<00:00, 4850.74 examples/s]tokenizing train (num_proc=16):  98%|█████████▊| 97737/100000 [00:16<00:00, 4558.90 examples/s]tokenizing train (num_proc=16):  98%|█████████▊| 98205/100000 [00:16<00:00, 4064.88 examples/s]tokenizing train (num_proc=16):  99%|█████████▊| 98638/100000 [00:17<00:00, 3601.73 examples/s]tokenizing train (num_proc=16):  99%|█████████▉| 99047/100000 [00:17<00:00, 2936.12 examples/s]tokenizing train (num_proc=16):  99%|█████████▉| 99367/100000 [00:17<00:00, 2891.45 examples/s]tokenizing train (num_proc=16): 100%|█████████▉| 99688/100000 [00:17<00:00, 2345.94 examples/s]tokenizing train (num_proc=16): 100%|█████████▉| 99956/100000 [00:18<00:00, 1233.35 examples/s]tokenizing train (num_proc=16): 100%|██████████| 100000/100000 [00:18<00:00, 5352.31 examples/s]
+2026-12-14 01:08:15,781 INFO [map operation (tokenizing train)] Main (rank 0) completed
+2026-12-14 01:08:15,785 INFO [filter operation (filtering train)] Main (rank 0)...
+filtering train (num_proc=16):   0%|          | 0/100000 [00:00<?, ? examples/s]filtering train (num_proc=16):   1%|          | 1000/100000 [00:00<01:23, 1184.39 examples/s]filtering train (num_proc=16):  10%|█         | 10000/100000 [00:00<00:06, 13994.58 examples/s]filtering train (num_proc=16):  16%|█▌        | 16000/100000 [00:01<00:04, 20858.14 examples/s]filtering train (num_proc=16):  21%|██        | 21000/100000 [00:01<00:05, 15691.31 examples/s]filtering train (num_proc=16):  27%|██▋       | 27000/100000 [00:01<00:03, 21788.55 examples/s]filtering train (num_proc=16):  32%|███▏      | 32000/100000 [00:01<00:02, 23356.31 examples/s]filtering train (num_proc=16):  36%|███▌      | 36000/100000 [00:02<00:03, 18646.50 examples/s]filtering train (num_proc=16):  39%|███▉      | 39000/100000 [00:02<00:03, 20251.69 examples/s]filtering train (num_proc=16):  46%|████▌     | 46000/100000 [00:02<00:01, 27233.25 examples/s]filtering train (num_proc=16):  50%|█████     | 50000/100000 [00:02<00:02, 20579.53 examples/s]filtering train (num_proc=16):  53%|█████▎    | 53000/100000 [00:02<00:02, 21096.14 examples/s]filtering train (num_proc=16):  57%|█████▋    | 57000/100000 [00:02<00:01, 24341.24 examples/s]filtering train (num_proc=16):  63%|██████▎   | 63000/100000 [00:03<00:01, 25022.77 examples/s]filtering train (num_proc=16):  66%|██████▌   | 66000/100000 [00:03<00:01, 20876.45 examples/s]filtering train (num_proc=16):  69%|██████▉   | 69000/100000 [00:03<00:01, 21997.10 examples/s]filtering train (num_proc=16):  75%|███████▌  | 75000/100000 [00:03<00:00, 28766.09 examples/s]filtering train (num_proc=16):  79%|███████▉  | 79000/100000 [00:03<00:00, 25316.10 examples/s]filtering train (num_proc=16):  82%|████████▏ | 82000/100000 [00:04<00:00, 21289.05 examples/s]filtering train (num_proc=16):  85%|████████▌ | 85250/100000 [00:04<00:00, 22271.18 examples/s]filtering train (num_proc=16):  90%|█████████ | 90000/100000 [00:04<00:00, 26372.69 examples/s]filtering train (num_proc=16):  96%|█████████▋| 96250/100000 [00:04<00:00, 34260.46 examples/s]filtering train (num_proc=16): 100%|██████████| 100000/100000 [00:05<00:00, 19219.07 examples/s]
+2026-12-14 01:08:21,017 INFO [filter operation (filtering train)] Main (rank 0) completed
+2026-12-14 01:08:21,017 INFO Filtered out 0/100000 examples (0.0%) rejected during tokenization of 'train' (rows over max_length=4096)
+2026-12-14 01:08:21,026 INFO [packing the train split] Main (rank 0)...
+packing the train split (num_proc=16):   0%|          | 0/100 [00:00<?, ? examples/s]packing the train split (num_proc=16):   1%|          | 1/100 [00:00<00:35,  2.77 examples/s]packing the train split (num_proc=16):  55%|█████▌    | 55/100 [00:00<00:00, 153.82 examples/s]packing the train split (num_proc=16):  96%|█████████▌| 96/100 [00:00<00:00, 218.63 examples/s]packing the train split (num_proc=16): 100%|██████████| 100/100 [00:00<00:00, 131.45 examples/s]
+2026-12-14 01:08:21,820 INFO [packing the train split] Main (rank 0) completed
+Saving the dataset (0/1 shards):   0%|          | 0/22159 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):  59%|█████▊    | 13000/22159 [00:00<00:00, 115529.90 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 22159/22159 [00:00<00:00, 115529.90 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 22159/22159 [00:00<00:00, 123656.50 examples/s]
+2026-12-14 01:08:22,100 INFO Saved metadata to /tmp/experiment/reference/sample/base-3/output/prepared.halo-staging/metadata.json
+2026-12-14 01:08:22,125 INFO ============================================================
+2026-12-14 01:08:22,125 INFO Preprocessing Complete
+2026-12-14 01:08:22,125 INFO ============================================================
+2026-12-14 01:08:22,125 INFO Train examples: 22159
+2026-12-14 01:08:22,125 INFO Test examples: 0
+2026-12-14 01:08:22,125 INFO Num shards: 1
+2026-12-14 01:08:22,125 INFO Packed: True
+2026-12-14 01:08:22,125 INFO ============================================================
+2026-12-14 01:08:22,125 INFO Saved to /tmp/experiment/reference/sample/base-3/output/prepared
+2026-12-14 01:08:22,125 INFO Done!
+2026-12-14 01:08:23,693 INFO Loading tokenizer from /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+[INFO|configuration_utils.py:1035] 2026-12-14 01:08:23,694 >> loading configuration file /tmp/experiment/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 01:08:23,700 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+2026-12-14 01:08:26,113 INFO Tokenizer vocab size: 262144
+2026-12-14 01:08:26,113 INFO Pad token: <pad>
+2026-12-14 01:08:26,113 INFO EOS token: <eos>
+[preparation] RESULT {"input_rows_per_second": 2778.2408179140966, "content_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1", "workers": 16}
