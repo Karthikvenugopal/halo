@@ -1,0 +1,51 @@
+{
+  "opt-gemma": {
+    "directory": "gemma",
+    "model": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "grammar_sha256": "c1fa3590a5b37144461a0eb0e481f02bf19cb31c72ae3097d1b14f9a216d9709",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  },
+  "opt-hf": {
+    "directory": "qwen",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "grammar_sha256": "62ecf31fc442a3094a4670b199a7da2c523053b67aec26b61b9cc9a5f74ee0f9",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  },
+  "opt-mistral": {
+    "directory": "mistral",
+    "model": "mistralai/Mistral-Small-4-119B-2603",
+    "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+    "grammar_sha256": "c14577e32f94acc702d0eb1ba34357032fca0a26e58478728babb16be1052c5d",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  },
+  "opt-nemotron": {
+    "directory": "nemotron",
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+    "grammar_sha256": "a49ff83318ae3e649c00159a63f69f38afbfb9031da274b8902500785a4d6607",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  },
+  "opt-gpt-oss": {
+    "directory": "gptoss",
+    "model": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "grammar_sha256": "f08872f2fbcb90a69b19d37757200ce1cc4be509a1405d1875524cb327631146",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  },
+  "opt-inkling": {
+    "directory": "inkling",
+    "model": "thinkingmachines/Inkling-2-Small",
+    "revision": "885d78bfca61a7e9a498e33cfa7ad35850533b8c",
+    "grammar_sha256": "db9716380644b8bc5b242f8ae643a0724a4f9977988271dadb24bbb40331f730",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  },
+  "opt-meta": {
+    "directory": "glimmer",
+    "model": "meta-models/Muse-Glimmer-30B",
+    "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+    "grammar_sha256": "9e963e0e118a5202fda74786f537ae4b9f0bc683512db64c5237f97a86c4ae8b",
+    "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+  "control": {
+    "eligible": 0,
+    "proposals": 0,
+    "rejected": 0,
+    "reversals": 0,
+    "rules": 199744
+  },
+  "elapsed_s": 44.925988,
+  "grammar_sha256": "9e963e0e118a5202fda74786f537ae4b9f0bc683512db64c5237f97a86c4ae8b",
+  "model": "meta-models/Muse-Glimmer-30B",
+  "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "suites": {
+    "boundary": {
+      "cases": 59904,
+      "ids_sha256": "1024da6966d17760ff61a08a4633afd199076aefcf19f3e5d34795912443930f",
+      "input_sha256": "07897be3034c267c5c66e4223af466b90784d38fe9e5e4c32b2aa2a3f4731599",
+      "layouts": 2,
+      "token_ids": 1115744
+    },
+    "mixed": {
+      "cases": 86883,
+      "ids_sha256": "760df54844369f9b5a9404bdff5dd943a49d32d97477e1387d044a3794f4fb41",
+      "input_sha256": "b5967d71ed5cf7f06d4776c3c0f4c6aec10646c0711b5f64d11ce272cf5a41ea",
+      "layouts": 2,
+      "token_ids": 1939806
+    },
+    "scalars": {
+      "cases": 1112064,
+      "ids_sha256": "a1485496df7789d7d047aaf4da5a8d9ca72d0a42d148c62d6080840694dfc16b",
+      "input_sha256": "e92c2441f94f688e5612d05a95fe22a01a3d756c4727c054566d3423baef4b31",
+      "layouts": 2,
+      "token_ids": 14035976
+    },
+    "vocabulary": {
+      "cases": 202048,
+      "ids_sha256": "cbe6c6c19294f251f318a7c43199bc4ed3d1da711b3384343c88200931cb2e4e",
+      "input_sha256": "91fd2a6405f5652346d0f01301cc10eadb4e9acdc6951471c17f08d52fd3c550",
+      "layouts": 2,
+      "token_ids": 203020
+    }
+  },
+  "versions": {
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "web": null
+}

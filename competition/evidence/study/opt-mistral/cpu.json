@@ -1,0 +1,50 @@
+{
+  "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+  "control": {
+    "eligible": 0,
+    "proposals": 0,
+    "rejected": 0,
+    "reversals": 0,
+    "rules": 129816
+  },
+  "elapsed_s": 24.284781,
+  "grammar_sha256": "c14577e32f94acc702d0eb1ba34357032fca0a26e58478728babb16be1052c5d",
+  "model": "mistralai/Mistral-Small-4-119B-2603",
+  "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+  "suites": {
+    "boundary": {
+      "cases": 59904,
+      "ids_sha256": "6afad4372593914bdada6acf425ec03038ba9ecf3cb16606db5b9a66461c3f6e",
+      "input_sha256": "07897be3034c267c5c66e4223af466b90784d38fe9e5e4c32b2aa2a3f4731599",
+      "layouts": 2,
+      "token_ids": 1200568
+    },
+    "mixed": {
+      "cases": 82691,
+      "ids_sha256": "d13354105b39dc96b85061b07cc4cf83a20361ccfe8f8d7a65594fb13ab698da",
+      "input_sha256": "ce8199b8d2857f2a22c5138d445973eb79e6cbd9d67860cc5d70e1545462c142",
+      "layouts": 2,
+      "token_ids": 2320253
+    },
+    "scalars": {
+      "cases": 1112064,
+      "ids_sha256": "3742e996c9bf9aec077b8fe5e624f41659096c78f5bacae31a929304773f69a9",
+      "input_sha256": "e92c2441f94f688e5612d05a95fe22a01a3d756c4727c054566d3423baef4b31",
+      "layouts": 2,
+      "token_ids": 13915128
+    },
+    "vocabulary": {
+      "cases": 131072,
+      "ids_sha256": "915b4c974908ae259635022667f31a53ab7b03b305039447bfb4bd4c589ab7b4",
+      "input_sha256": "4a956ac4b01475c7d34a1b1d36e2911623441f5eb69e2c1313bbed0600594ac8",
+      "layouts": 2,
+      "token_ids": 131936
+    }
+  },
+  "versions": {
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "web": null
+}
