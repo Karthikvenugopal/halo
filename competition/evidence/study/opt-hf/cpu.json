@@ -1,0 +1,50 @@
+{
+  "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+  "control": {
+    "eligible": 0,
+    "proposals": 0,
+    "rejected": 0,
+    "reversals": 0,
+    "rules": 151387
+  },
+  "elapsed_s": 26.934501,
+  "grammar_sha256": "62ecf31fc442a3094a4670b199a7da2c523053b67aec26b61b9cc9a5f74ee0f9",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "suites": {
+    "boundary": {
+      "cases": 59904,
+      "ids_sha256": "4abc8e9b1bc535f9633207f1550ff979475ca2cd34b1fdb13cca0b65b12f446e",
+      "input_sha256": "07897be3034c267c5c66e4223af466b90784d38fe9e5e4c32b2aa2a3f4731599",
+      "layouts": 2,
+      "token_ids": 1176121
+    },
+    "mixed": {
+      "cases": 78795,
+      "ids_sha256": "3694c064b1a05df39527be3a5fa103a35a680214c39577d131e9176d0f6224d6",
+      "input_sha256": "db57b475d4c42f07b6f966a04e60875df849713b07c70e71c5d8288f3e183c22",
+      "layouts": 2,
+      "token_ids": 1837646
+    },
+    "scalars": {
+      "cases": 1112064,
+      "ids_sha256": "d1a5a02e3590c5e04cc6a38dd73d0c35ed461b24b84632946d6acc0fa3d034fa",
+      "input_sha256": "e92c2441f94f688e5612d05a95fe22a01a3d756c4727c054566d3423baef4b31",
+      "layouts": 2,
+      "token_ids": 13940585
+    },
+    "vocabulary": {
+      "cases": 151669,
+      "ids_sha256": "b6485ddd2aca1f15c7c3d9666718e5bca09e3225d022b0f362b9f3dd4eb1532f",
+      "input_sha256": "dbb5abd253497e0b5ff11a0fb8b17d9f112a6593767b9e4865e0df84d5ffebbc",
+      "layouts": 2,
+      "token_ids": 155348
+    }
+  },
+  "versions": {
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "web": null
+}
