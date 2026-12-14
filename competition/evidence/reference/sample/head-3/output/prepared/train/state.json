@@ -1,0 +1,13 @@
+{
+  "_data_files": [
+    {
+      "filename": "data-00000.arrow"
+    }
+  ],
+  "_fingerprint": "fe44ae4d59e04cb8ab46a95b3ccb4f7a",
+  "_format_columns": null,
+  "_format_kwargs": {},
+  "_format_type": null,
+  "_output_all_columns": false,
+  "_split": "train"
+}

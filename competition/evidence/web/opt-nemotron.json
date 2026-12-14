@@ -1,0 +1,1076 @@
+{
+  "cases": [
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 0,
+      "stock": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 0,
+      "stock": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 0,
+      "stock": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 0,
+      "stock": {
+        "ids_sha256": "769f90c032162612683a57541e7d8230acac190fe90261bf50197312bd1ddf22",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 1,
+      "stock": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 1,
+      "stock": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 1,
+      "stock": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      },
+      "source": 1,
+      "stock": {
+        "ids_sha256": "42dff3fe01a72383cff7a0969929824fdd2729cf8beb83b5e60316d1d8cdaa3b",
+        "rows": 2,
+        "tokens": 26022
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      },
+      "source": 2,
+      "stock": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      },
+      "source": 2,
+      "stock": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      },
+      "source": 2,
+      "stock": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      },
+      "source": 2,
+      "stock": {
+        "ids_sha256": "554186b8da612b2a2dabddc1be943fdae79b8f29172bdd1b8de32f5375984424",
+        "rows": 2,
+        "tokens": 25560
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      },
+      "source": 3,
+      "stock": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      },
+      "source": 3,
+      "stock": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      },
+      "source": 3,
+      "stock": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      },
+      "source": 3,
+      "stock": {
+        "ids_sha256": "a999a33900a2476b6327f09dffe37a9ef8ffca57f2431bc1f5180c02a727150e",
+        "rows": 2,
+        "tokens": 27635
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      },
+      "source": 4,
+      "stock": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      },
+      "source": 4,
+      "stock": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      },
+      "source": 4,
+      "stock": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      },
+      "source": 4,
+      "stock": {
+        "ids_sha256": "88ff1376c1da9bfe91cdcbdb6ff89e124e3b94e7c91315f44bf38deec8b5e525",
+        "rows": 2,
+        "tokens": 28404
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      },
+      "source": 5,
+      "stock": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      },
+      "source": 5,
+      "stock": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      },
+      "source": 5,
+      "stock": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      },
+      "source": 5,
+      "stock": {
+        "ids_sha256": "542ebaca13569e9795d16c018088ec2f20aa08327028f5e258d6179b3a66800d",
+        "rows": 2,
+        "tokens": 24232
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      },
+      "source": 6,
+      "stock": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      },
+      "source": 6,
+      "stock": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      },
+      "source": 6,
+      "stock": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      },
+      "source": 6,
+      "stock": {
+        "ids_sha256": "92c8983dacb075339fbba62c6702fb992e8fa5ed6bbfacb849d02b663ff4c137",
+        "rows": 2,
+        "tokens": 25441
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      },
+      "source": 7,
+      "stock": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      },
+      "source": 7,
+      "stock": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      },
+      "source": 7,
+      "stock": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      },
+      "source": 7,
+      "stock": {
+        "ids_sha256": "d5ee15b7ffea0e62ebe8e810cdc977451f878a2ce18c85ca494edc37814df1ae",
+        "rows": 2,
+        "tokens": 25004
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 8,
+      "stock": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 8,
+      "stock": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 8,
+      "stock": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 8,
+      "stock": {
+        "ids_sha256": "2fdff05085e3cbd202b45dcf0d135d585918b85808532116fac1cb65c01d2df0",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      },
+      "source": 9,
+      "stock": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      },
+      "source": 9,
+      "stock": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      },
+      "source": 9,
+      "stock": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      },
+      "source": 9,
+      "stock": {
+        "ids_sha256": "5ba4a79e5eaf37ac6aed7b0470ff5e7411bbc9777e7ebd251cb6cebca42de5e0",
+        "rows": 2,
+        "tokens": 13575
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 10,
+      "stock": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 10,
+      "stock": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 10,
+      "stock": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      },
+      "source": 10,
+      "stock": {
+        "ids_sha256": "35231d0b470381d5d81530c861e498032a4437fcffdaca4f99b06cdcf3a65d5a",
+        "rows": 2,
+        "tokens": 10103
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      },
+      "source": 11,
+      "stock": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      },
+      "source": 11,
+      "stock": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      }
+    },
+    {
+      "arrow_offset": 0,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "unsliced",
+      "matches": true,
+      "native": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      },
+      "source": 11,
+      "stock": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      }
+    },
+    {
+      "arrow_offset": 2,
+      "dropped_first_row": false,
+      "dtype": "large_string",
+      "layout": "sliced_after_null",
+      "matches": true,
+      "native": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      },
+      "source": 11,
+      "stock": {
+        "ids_sha256": "3bd9231b5a413654ca4a377e2259443bc84967dee2e3662d24a54ef1d329598b",
+        "rows": 2,
+        "tokens": 60432
+      }
+    }
+  ],
+  "checks": 48,
+  "documents": 10,
+  "markers": {
+    "</s>": {
+      "occurrences": 2,
+      "token_id": 2
+    },
+    "<s>": {
+      "occurrences": 2,
+      "token_id": 1
+    }
+  },
+  "representations": 12,
+  "rows": 96,
+  "sliced": 24,
+  "snapshots": [
+    "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+    "66ca48df9f1333d322ed054d63c8dca40cbb8a86324f83f93d9d4be93359252a"
+  ],
+  "sources": [
+    {
+      "document": {
+        "attribution": "Mozilla Contributors",
+        "group": "en-code",
+        "id": "mdn-typed-array-en-us",
+        "license": "CC-BY-SA-2.5 (prose), CC0-1.0 or MIT (code examples)",
+        "license_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "9be0cc9350d1c99921aecc8957ff6c132c9ba61b29c050d5cf2f0e93e05027eb",
+      "utf8_bytes": 76981
+    },
+    {
+      "document": {
+        "attribution": "Mozilla Contributors",
+        "group": "ja",
+        "id": "mdn-string-normalize-ja",
+        "license": "CC-BY-SA-2.5 (prose), CC0-1.0 or MIT (code examples)",
+        "license_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/normalize"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "ab5408a00e4c661b538365a0774a545181fada37b3fcd70fa5c60b05db56933f",
+      "utf8_bytes": 17824
+    },
+    {
+      "document": {
+        "attribution": "Mozilla Contributors",
+        "group": "zh",
+        "id": "mdn-string-normalize-zh-cn",
+        "license": "CC-BY-SA-2.5 (prose), CC0-1.0 or MIT (code examples)",
+        "license_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/normalize"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "85fde33c357f06e314613f1a9674d1af6d51aa36bcf4ace1e8cd7bc4f8bbba46",
+      "utf8_bytes": 15602
+    },
+    {
+      "document": {
+        "attribution": "MediaWiki contributors",
+        "group": "ar",
+        "id": "mediawiki-formatting-ar",
+        "license": "CC0-1.0",
+        "license_url": "https://www.mediawiki.org/wiki/Project:Copyrights",
+        "url": "https://www.mediawiki.org/wiki/Help:Formatting/ar"
+      },
+      "documented_markers": {
+        "</s>": 1,
+        "<s>": 1
+      },
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "b23bbfdfb87a9b81b96508b314ea0109fe092a85e5a3febee4b8f89ccc1b117e",
+      "utf8_bytes": 25009
+    },
+    {
+      "document": {
+        "attribution": "MediaWiki contributors",
+        "group": "he",
+        "id": "mediawiki-formatting-he",
+        "license": "CC0-1.0",
+        "license_url": "https://www.mediawiki.org/wiki/Project:Copyrights",
+        "url": "https://www.mediawiki.org/wiki/Help:Formatting/he"
+      },
+      "documented_markers": {
+        "</s>": 1,
+        "<s>": 1
+      },
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "db4aedaa294742fe8a60be31440592875eba807709d64f539de327a8701cebc6",
+      "utf8_bytes": 26431
+    },
+    {
+      "document": {
+        "attribution": "Mozilla Contributors",
+        "group": "en-code",
+        "id": "mdn-segmenter-en-us",
+        "license": "CC-BY-SA-2.5 (prose), CC0-1.0 or MIT (code examples)",
+        "license_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "0dfa57bb6c91df0f6b82e95ae70a3b9cbf7046621601fe0f8440b519f7e4c1ea",
+      "utf8_bytes": 13798
+    },
+    {
+      "document": {
+        "attribution": "Mozilla Contributors",
+        "group": "ja",
+        "id": "mdn-segmenter-ja",
+        "license": "CC-BY-SA-2.5 (prose), CC0-1.0 or MIT (code examples)",
+        "license_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "752f8937c50f8428501efa32b3960262f98fe84545b1540bd274155f3861070d",
+      "utf8_bytes": 15686
+    },
+    {
+      "document": {
+        "attribution": "Mozilla Contributors",
+        "group": "zh",
+        "id": "mdn-segmenter-zh-cn",
+        "license": "CC-BY-SA-2.5 (prose), CC0-1.0 or MIT (code examples)",
+        "license_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "8811fc5fcf3aaa21746fb4f7144019d48fc993865541e710e52c20531c076f9f",
+      "text_sha256": "6da8bb01ba3723369955f91d9488cebed079f7b24032554089d24b5bc7646f86",
+      "utf8_bytes": 14299
+    },
+    {
+      "document": {
+        "attribution": "Google Gemma documentation contributors",
+        "group": "gemma-controls",
+        "id": "gemma-prompt-formatting",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/google-gemma/docs/blob/main/LICENSE",
+        "url": "https://gemma.ai/get-started/prompt-formatting/"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "66ca48df9f1333d322ed054d63c8dca40cbb8a86324f83f93d9d4be93359252a",
+      "text_sha256": "66345f9bcc2018019aadf10f686d3f766123c25ab63d60964012dade2dc12042",
+      "utf8_bytes": 15804
+    },
+    {
+      "document": {
+        "attribution": "Google Gemma documentation contributors",
+        "group": "gemma-controls",
+        "id": "gemma-prompt-formatting",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/google-gemma/docs/blob/main/LICENSE",
+        "url": "https://gemma.ai/get-started/prompt-formatting/"
+      },
+      "documented_markers": {},
+      "representation": "html",
+      "snapshot": "66ca48df9f1333d322ed054d63c8dca40cbb8a86324f83f93d9d4be93359252a",
+      "text_sha256": "b1b2c29e864636a44e5b22e44cc1871da51de0e04423fd1226fe23aeff1f76c0",
+      "utf8_bytes": 32793
+    },
+    {
+      "document": {
+        "attribution": "Google Gemma documentation contributors",
+        "group": "gemma-tool-markup",
+        "id": "gemma-function-calling",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/google-gemma/docs/blob/main/LICENSE",
+        "url": "https://gemma.ai/get-started/capabilities/function-calling/"
+      },
+      "documented_markers": {},
+      "representation": "markdown",
+      "snapshot": "66ca48df9f1333d322ed054d63c8dca40cbb8a86324f83f93d9d4be93359252a",
+      "text_sha256": "caed27a39e12121fc51e2637c34224cc495eb1499885734111939243d8285d60",
+      "utf8_bytes": 24259
+    },
+    {
+      "document": {
+        "attribution": "Google Gemma documentation contributors",
+        "group": "gemma-tool-markup",
+        "id": "gemma-function-calling",
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/google-gemma/docs/blob/main/LICENSE",
+        "url": "https://gemma.ai/get-started/capabilities/function-calling/"
+      },
+      "documented_markers": {},
+      "representation": "html",
+      "snapshot": "66ca48df9f1333d322ed054d63c8dca40cbb8a86324f83f93d9d4be93359252a",
+      "text_sha256": "4858ac613291b8f6d9fbb057c0a2cec27a4ebed170ea3b5103f5d8765a2a9128",
+      "utf8_bytes": 152022
+    }
+  ],
+  "token_ids": 1210132
+}

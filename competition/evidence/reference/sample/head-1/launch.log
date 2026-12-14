@@ -1,0 +1,179 @@
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+[INFO|configuration_utils.py:1035] 2026-12-14 00:48:54,927 >> loading configuration file /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 00:48:54,931 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+2026-12-14 00:48:54,937 INFO ============================================================
+2026-12-14 00:48:54,937 INFO Dataset Preprocessing (Text SFT)
+2026-12-14 00:48:54,937 INFO ============================================================
+2026-12-14 00:48:54,938 INFO Input: /tmp/experiment/reference/sample/head-1/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+2026-12-14 00:48:54,938 INFO Output: /tmp/experiment/reference/sample/head-1/output/prepared (type: local)
+2026-12-14 00:48:54,938 INFO Model: /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554
+2026-12-14 00:48:54,938 INFO Max length: 4096
+2026-12-14 00:48:54,938 INFO Pack sequences: True
+2026-12-14 00:48:54,938 INFO Num shards: 1
+2026-12-14 00:48:54,938 INFO ============================================================
+2026-12-14 00:48:54,938 INFO Loading tokenizer from /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554
+2026-12-14 00:48:54,964 INFO Loaded ranked text grammar for /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554 with 151387 reachable joins
+2026-12-14 00:48:54,964 INFO Loading dataset from /tmp/experiment/reference/sample/head-1/input/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet
+2026-12-14 00:48:54,964 INFO   train: 100000 examples, columns: ['id', 'text']
+2026-12-14 00:48:54,965 INFO Processing dataset into /tmp/experiment/reference/sample/head-1/output/prepared.halo-staging
+2026-12-14 00:48:54,965 INFO Tokenizing train with ranked text (15 readers and 1 packers)
+2026-12-14 00:48:55,245 INFO Filtered out 0/100000 examples (0.0%) rejected during tokenization of 'train'
+2026-12-14 00:48:55,245 INFO Saved metadata to /tmp/experiment/reference/sample/head-1/output/prepared.halo-staging/metadata.json
+2026-12-14 00:48:55,245 INFO ============================================================
+2026-12-14 00:48:55,245 INFO Preprocessing Complete
+2026-12-14 00:48:55,245 INFO ============================================================
+2026-12-14 00:48:55,245 INFO Train examples: 22199
+2026-12-14 00:48:55,245 INFO Test examples: 0
+2026-12-14 00:48:55,245 INFO Num shards: 1
+2026-12-14 00:48:55,245 INFO Packed: True
+2026-12-14 00:48:55,245 INFO ============================================================
+2026-12-14 00:48:55,246 INFO Saved to /tmp/experiment/reference/sample/head-1/output/prepared
+2026-12-14 00:48:55,246 INFO Done!
+2026-12-14 00:48:56,244 INFO Loading tokenizer from /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554
+2026-12-14 00:48:56,261 INFO Loaded ranked text grammar for /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554 with 151387 reachable joins
+[INFO|configuration_utils.py:1035] 2026-12-14 00:48:56,262 >> loading configuration file /tmp/experiment/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 00:48:56,263 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[preparation] RESULT {"input_rows_per_second": 304878.0487804878, "content_sha256": "f96a80787a9fa0b95ae2d88fb1ee81558235df3e703c5043fb928f9cd61f4211", "workers": 16}
