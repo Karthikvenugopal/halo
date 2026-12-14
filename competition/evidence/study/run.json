@@ -1,0 +1,187 @@
+{
+  "base": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "counts": {
+    "cases": 10049411,
+    "loader_tokens": 64911171,
+    "proposals": 5,
+    "rejections": 4,
+    "token_ids": 120930434,
+    "training_runs": 16,
+    "web_checks": 0
+  },
+  "decision": {
+    "candidate": "pass",
+    "control": "reject"
+  },
+  "files": {
+    "loader/loader.json": "4603e7118a5236dc0364f3327349f1d9a029604a9dcdf0a3e8d12aebc470813a",
+    "opt-gemma/cpu.json": "0c4056ce328c36a33eba5eb81ebbc6b15d45843bfe8a458c66668fe87f85c00e",
+    "opt-gpt-oss/cpu.json": "57beb62ee0f708d0b5d14403a6ebe7f53a32b7cacd57f41d2d684ff72bfc2aef",
+    "opt-hf/cpu.json": "648cad87ffea5994362389f024efe75d392310d9872b4a5c0b2c4e1105c77626",
+    "opt-inkling/cpu.json": "642ba120430d0a05314fce9027784410fc5f2104c300a79ac40e9e4afb95cc49",
+    "opt-meta/cpu.json": "f8ac28cd63b30fd8a2748fb9d73fb19b2653f38a21319957ffe42b6a070919be",
+    "opt-mistral/cpu.json": "827fcc79c9531fd8ff9c19677de42a87464ee031ae64f839cc57390bd05d3025",
+    "opt-nemotron/cpu.json": "495acb106502781d7c096082329344a8511951666b448f237e49fd1d83534e13",
+    "training/training.json": "364ee1f6491ec912cd07e28d2a23bb250a2810df0aa4cb4aaf23620fb2b3e4b9"
+  },
+  "image": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0",
+  "jobs": {
+    "loader": {
+      "created_s": 145.344263,
+      "finished_s": 377.355727,
+      "kind": "loader",
+      "resources": {
+        "cpu": 16,
+        "memory": 32768,
+        "runtime": "vm"
+      },
+      "start_s": 145.058182,
+      "timeout_s": 1200
+    },
+    "opt-gemma": {
+      "created_s": 0.913197,
+      "finished_s": 63.483274,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 0.282076,
+      "timeout_s": 480
+    },
+    "opt-gpt-oss": {
+      "created_s": 39.425545,
+      "finished_s": 106.018056,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 39.152052,
+      "timeout_s": 480
+    },
+    "opt-hf": {
+      "created_s": 0.782066,
+      "finished_s": 38.835946,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 0.302898,
+      "timeout_s": 480
+    },
+    "opt-inkling": {
+      "created_s": 64.354146,
+      "finished_s": 125.824102,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 64.031682,
+      "timeout_s": 480
+    },
+    "opt-meta": {
+      "created_s": 81.535769,
+      "finished_s": 140.899406,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 81.25704,
+      "timeout_s": 480
+    },
+    "opt-mistral": {
+      "created_s": 0.774365,
+      "finished_s": 34.651549,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 0.212987,
+      "timeout_s": 480
+    },
+    "opt-nemotron": {
+      "created_s": 35.518228,
+      "finished_s": 80.937848,
+      "kind": "cpu",
+      "resources": {
+        "cpu": 4,
+        "memory": 16384,
+        "runtime": "vm"
+      },
+      "start_s": 34.874575,
+      "timeout_s": 480
+    },
+    "training": {
+      "created_s": 378.406107,
+      "finished_s": 1392.101069,
+      "kind": "training",
+      "resources": {
+        "cpu": [
+          16,
+          16
+        ],
+        "gpu": "B200",
+        "memory": [
+          65536,
+          65536
+        ]
+      },
+      "start_s": 377.396697,
+      "timeout_s": 1690
+    }
+  },
+  "sample_content_sha256": "dae094359c5b92090d565b652f36f49850b8617b9e2a45112099d132e1bd35c9",
+  "sample_parquet_sha256": "389ce65849b1952810d094eee640beaffef5bf4ac4485973428eacf9dc7c317b",
+  "sources": {
+    "competition/grammar/differential.py": "0f1cd260cf2c185c06af1e3dd3de6053de7ed90c72ca495c1f32041e9e5f92d2",
+    "competition/grammar/loader_check.py": "a7c00fab90b28b9ea44b32a5c2b8bf8884323842bf7580176abb12cc42415d83",
+    "competition/grammar/rebuild.sh": "12586405b41ba213fe2f106f4e81d3d044d33065d17c27119a19e861f55e6b8b",
+    "competition/grammar/training_check.py": "88b4aac2aba55446144fa1598e7e795c1832a0fa44cba7e053eb6e5963ece616",
+    "halo/data/collators/packed_columns.py": "d882bcccd94352cb7c0803972054b52fd92e4b9eedf883ca872c95b9d6faacda",
+    "halo/data/pipeline/coordinated_map.py": "80f8198b604594372bca7189c95b410aedbe83e62711f96e77bfbb3b668d6b89",
+    "halo/data/preprocessed/preparation.py": "4d734267c762e947748d876bffd2092d6e59f3b6bbbf257c208ecf445f58d515",
+    "halo/data/preprocessed/prepare_dataset_tool.py": "a5e005ee61ee3ae8e892f01669e7d6e51cb3384d0c332383ac1f4e48e63b143e",
+    "halo/data/preprocessed/ranked_text/__init__.py": "ae554b4c51423790398004b464a7df6ed6771bc5d94718c68498894c08d3bd2d",
+    "halo/data/preprocessed/ranked_text/boundaries.hpp": "2d4d03ee74bd2afbe39c0fe2c7353372e3a9ee34fca5b5ffda493722403df196",
+    "halo/data/preprocessed/ranked_text/codec.py": "97370154c4654f78d2462406214f94782d74c6f8dc5c906b61e57af3fc9aa690",
+    "halo/data/preprocessed/ranked_text/encode.cc": "d47f5518bf98ac8be5a3473d381b6baef127c9bff8cefaca5431998fadbfecce",
+    "halo/data/preprocessed/ranked_text/encoder.hpp": "ab0b758badd9d06d2482442c1cd5194e1ee65dc7e318423991c603b728483f6f",
+    "halo/data/preprocessed/ranked_text/gemma/grammar.bin": "c1fa3590a5b37144461a0eb0e481f02bf19cb31c72ae3097d1b14f9a216d9709",
+    "halo/data/preprocessed/ranked_text/gemma/grammar.json": "8d32ad7e68208affb2429480d827c93952398d3cb20fa8f478f4c81c7e423362",
+    "halo/data/preprocessed/ranked_text/glimmer/grammar.bin": "9e963e0e118a5202fda74786f537ae4b9f0bc683512db64c5237f97a86c4ae8b",
+    "halo/data/preprocessed/ranked_text/glimmer/grammar.json": "da951a254cd379ea6ce40297d0fdd1d26ab526c618e04a3ad7f5fb103d8f019f",
+    "halo/data/preprocessed/ranked_text/gptoss/grammar.bin": "f08872f2fbcb90a69b19d37757200ce1cc4be509a1405d1875524cb327631146",
+    "halo/data/preprocessed/ranked_text/gptoss/grammar.json": "da7d186c097a6714a78d5f00c2943c6c88c15a8d6aed0d218f9ab843cd183b92",
+    "halo/data/preprocessed/ranked_text/grammar.hpp": "5127f8ecee06873fde07272c6f26c824d248d16baa22ae2c04bb13ce0e378cd1",
+    "halo/data/preprocessed/ranked_text/inkling/grammar.bin": "db9716380644b8bc5b242f8ae643a0724a4f9977988271dadb24bbb40331f730",
+    "halo/data/preprocessed/ranked_text/inkling/grammar.json": "96243ed66dc088642931c7c51e317131b122c321f1a9dbda8979e4d83783caad",
+    "halo/data/preprocessed/ranked_text/linux-x86_64.so": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+    "halo/data/preprocessed/ranked_text/loader.py": "f47bc74500ecc96e2089b6e34389b36d286f322172600a20e91e4c9114da5173",
+    "halo/data/preprocessed/ranked_text/mistral/grammar.bin": "c14577e32f94acc702d0eb1ba34357032fca0a26e58478728babb16be1052c5d",
+    "halo/data/preprocessed/ranked_text/mistral/grammar.json": "688ab4ba3792b0e19f18357dfe8c7eed5a5bd633248b6c83c4c1b6b6bc7e06ce",
+    "halo/data/preprocessed/ranked_text/nemotron/grammar.bin": "a49ff83318ae3e649c00159a63f69f38afbfb9031da274b8902500785a4d6607",
+    "halo/data/preprocessed/ranked_text/nemotron/grammar.json": "185bdfd9aea6e9b9242c2995d8d1629984fcbf18d7fe24d4d5d401671860b3d5",
+    "halo/data/preprocessed/ranked_text/pack.cc": "d6cd9235c5589ab6e7f23cba4e03ee6b11d9dc09c4dc61944efd18c4d18aec74",
+    "halo/data/preprocessed/ranked_text/packing.py": "8b42e8e28c5305f1ad08815a4c5a07229e14f0d7bff571eb74cc5c778f411e93",
+    "halo/data/preprocessed/ranked_text/pages.py": "b593fc597b17a405b3dc65525ced85a7e4aa0be15c5a6ce69d55374d0ed2b521",
+    "halo/data/preprocessed/ranked_text/pipeline.py": "afd359af8e59252ea1d16cd6ce90085145ff96fcac497e10a88aeb9a25afe758",
+    "halo/data/preprocessed/ranked_text/qwen/grammar.bin": "62ecf31fc442a3094a4670b199a7da2c523053b67aec26b61b9cc9a5f74ee0f9",
+    "halo/data/preprocessed/ranked_text/qwen/grammar.json": "5f7c645bacb9db1986afbce0f758baba3a208c5dce1db210d3c587cee090a7f6",
+    "halo/data/preprocessed/ranked_text/source.py": "3ebb677ebf8dd2d099afd39170d6432d14dae7c3b72e5b060f53c02e89a84257",
+    "halo/data/preprocessed/ranked_text/storage.py": "95646b618cb93da4fcfe6628135b9762dac2a14812b9333d8ba4c2788160ea6c",
+    "halo/data/preprocessed/tokenization.py": "d29cdc28584100901ede06801c490fe7a751dac9ba7a2a4daf5c42f294dc86ea",
+    "scripts/training/sft.py": "4b178ee7ab0f8345cc18c9da852fc09b7813e89d89fd6f9a3a4776cb001f01a3"
+  },
+  "wall_s": 1392.118392
+}
