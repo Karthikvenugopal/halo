@@ -1,0 +1,50 @@
+{
+  "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+  "control": {
+    "eligible": 0,
+    "proposals": 0,
+    "rejected": 0,
+    "reversals": 90,
+    "rules": 236335
+  },
+  "elapsed_s": 47.248015,
+  "grammar_sha256": "c1fa3590a5b37144461a0eb0e481f02bf19cb31c72ae3097d1b14f9a216d9709",
+  "model": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "suites": {
+    "boundary": {
+      "cases": 59904,
+      "ids_sha256": "6bfb9d12db0049150e7166910b88a94382411b8603a73f58329c4dcadcaa741c",
+      "input_sha256": "07897be3034c267c5c66e4223af466b90784d38fe9e5e4c32b2aa2a3f4731599",
+      "layouts": 2,
+      "token_ids": 1071086
+    },
+    "mixed": {
+      "cases": 78787,
+      "ids_sha256": "95a37ad979891c726efcdf587c114bca4cdc88d8ffdb4cafb3d49fc04663f8d2",
+      "input_sha256": "5d80563ecbe3479f97e1e31f0c3d6e511bfaab39ed6a659d636052f7af51f247",
+      "layouts": 2,
+      "token_ids": 1821356
+    },
+    "scalars": {
+      "cases": 1112064,
+      "ids_sha256": "cc64c0e140e57aaeec06e788f036673697bdca9dda188a8c9a9c9ca7f7f05698",
+      "input_sha256": "e92c2441f94f688e5612d05a95fe22a01a3d756c4727c054566d3423baef4b31",
+      "layouts": 2,
+      "token_ids": 14243979
+    },
+    "vocabulary": {
+      "cases": 262144,
+      "ids_sha256": "5324d9a853087c304d09623c4da4588bbfc9e14fc1e113b1b887273f7cf6f5b4",
+      "input_sha256": "46576ca0312b4ac1fe1e14cb56e36e3f1e61ee976b51e60b2e84520bf1575e9e",
+      "layouts": 2,
+      "token_ids": 298562
+    }
+  },
+  "versions": {
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "web": null
+}

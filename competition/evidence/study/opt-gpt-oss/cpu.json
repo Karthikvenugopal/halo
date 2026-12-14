@@ -1,0 +1,50 @@
+{
+  "binary_sha256": "4288bac0e487c94f97e73e7b2c5ed93a489b533de5640f41f23f702852902409",
+  "control": {
+    "eligible": 0,
+    "proposals": 0,
+    "rejected": 0,
+    "reversals": 0,
+    "rules": 199742
+  },
+  "elapsed_s": 44.261537,
+  "grammar_sha256": "f08872f2fbcb90a69b19d37757200ce1cc4be509a1405d1875524cb327631146",
+  "model": "openai/gpt-oss-20b",
+  "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "suites": {
+    "boundary": {
+      "cases": 59904,
+      "ids_sha256": "c6445ab3b3a3b82aa97782b35b364af9aa7d1e1fcffbfb0880156b57b68f6e69",
+      "input_sha256": "07897be3034c267c5c66e4223af466b90784d38fe9e5e4c32b2aa2a3f4731599",
+      "layouts": 2,
+      "token_ids": 1139304
+    },
+    "mixed": {
+      "cases": 78775,
+      "ids_sha256": "fd98ccfbf779b04ad084a58118bf28305a03cf423dce5069702d93cc421dc20a",
+      "input_sha256": "db2b348e5c64f2a5ec2adc030c55016ef8395aaeeac53f9c5b243d7cdee729da",
+      "layouts": 2,
+      "token_ids": 1922597
+    },
+    "scalars": {
+      "cases": 1112064,
+      "ids_sha256": "0911d40193e17b5e4f877e36a3f00509195d97da06da5192e964c5ef2ac06e05",
+      "input_sha256": "e92c2441f94f688e5612d05a95fe22a01a3d756c4727c054566d3423baef4b31",
+      "layouts": 2,
+      "token_ids": 13820094
+    },
+    "vocabulary": {
+      "cases": 200019,
+      "ids_sha256": "aaa55bb6b716b78a237bc2f502f6fad0d7ce8ca00dc9cc40480e27ed8e868fa0",
+      "input_sha256": "e63b584f75e05fdb2b02028ee17ad6744df485fb6f9f02c70181edae5717ee3d",
+      "layouts": 2,
+      "token_ids": 200518
+    }
+  },
+  "versions": {
+    "pyarrow": "24.0.0",
+    "tokenizers": "0.23.1",
+    "transformers": "5.24.1"
+  },
+  "web": null
+}
