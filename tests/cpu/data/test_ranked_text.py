@@ -215,5 +215,17 @@ def test_o200k_contractions_numbers_and_case(directory, expected):
     assert enc.encode(values).to_pylist() == expected
 
 
+def test_inkling_priority_can_drop_after_a_join():
+    # The pair that makes "->" outranks the pair that makes "--". Reducing
+    # "--" early would expose the higher-priority "---" and consume the arrow.
+    enc = Encoder(loader._LIBRARY, loader._DIRECTORY / "inkling")
+    assert enc.encode(pa.array(["--->", "---", "--", "->"])).to_pylist() == [
+        [145041, 145026],
+        [68070],
+        [145041],
+        [145026],
+    ]
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

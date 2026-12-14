@@ -198,6 +198,19 @@ reads both again at collator selection and would swap its own collator in over r
 script must call it too. A user `dataset_kwargs` or `dataset_text_field` is refused at startup
 (`reject_trl_dataset_prep_args`).
 
+### Columnar training batches
+
+With `HALO_RANKED_TEXT=1`, text SFT can read preprocessed packed splits through a NumPy view of the
+same Arrow dataset. The loader still chooses each row and its order. For the ordinary flattening packing
+collator, concatenate IDs and any baked labels, then compute position IDs by a prefix sum. The increment
+is one except at document starts, where it cancels the previous document's length. Use the same starts
+to mask labels and construct the requested segment markers.
+
+This requires plain integer list columns `input_ids`, `seq_lengths` and optional `labels`, with standard
+right padding. Missing values, custom formatters, extra fields, pipeline stages keeping separate rows and
+other collators keep the existing path. The view works on stock packed artifacts too. The normal checks
+for the dataset metadata and model still run.
+
 ## Document isolation under packing
 
 A packed row keeps its documents apart when document B's logits do not move as document A's content

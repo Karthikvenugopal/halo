@@ -20,6 +20,7 @@ from halo.data.collators.collator_rules import (
     resolve_multi_document_mode,
 )
 from halo.data.collators.factory import select_data_collator
+from halo.data.collators.packed_columns import packed_training_view
 from halo.data.collators.tree_packing import DataCollatorWithTreePacking
 from halo.data.collators.vlm import PreprocessedVLMDataCollator
 from halo.data.pipeline.coordinated_map import coordinated_map_and_filter, coordinated_pack, resolve_map_num_proc
@@ -518,6 +519,9 @@ def main():
         # The baseline: a resume scores the head it restored too, and the gate reads the log's first reading.
         sft_config.eval_on_start = True
         callbacks.append(MtpAcceptanceGate(args.mtp_min_acceptance_gain))
+
+    if metadata is not None and metadata.packed and not is_vlm and parallelism_config.pp_size == 1:
+        train_dataset, eval_dataset, collator = packed_training_view(train_dataset, eval_dataset, collator)
 
     disable_trl_dataset_prep(sft_config)
 

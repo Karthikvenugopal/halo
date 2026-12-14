@@ -43,7 +43,9 @@ struct Reader {
     }
 };
 
-struct Join { Id left, right, result; };
+struct Join {
+    Id left, right, result;
+};
 
 struct ShortWord {
     uint64_t data = 0;
@@ -55,14 +57,13 @@ struct LongWord {
     Id id = missing, size = 0;
 };
 
-inline uint64_t long_hash(uint64_t first, uint64_t last) {
-    return first ^ (last * UINT64_C(0xd6e8feb86659fd93));
-}
+inline uint64_t long_hash(uint64_t first, uint64_t last) { return first ^ (last * UINT64_C(0xd6e8feb86659fd93)); }
 
 // Small values are copied with their length. Zero bytes are ordinary text.
 inline uint64_t word_key(const Byte* p, unsigned n) {
     uint64_t key = 0;
-    if (n == 8) std::memcpy(&key, p, 8);
+    if (n == 8)
+        std::memcpy(&key, p, 8);
     else if (n >= 4) {
         uint32_t a, b;
         std::memcpy(&a, p, 4);
@@ -72,10 +73,12 @@ inline uint64_t word_key(const Byte* p, unsigned n) {
         uint16_t a;
         std::memcpy(&a, p, 2);
         key = a | (uint64_t(p[n - 1]) << ((n - 1) * 8));
-    } else if (n == 1) key = *p;
+    } else if (n == 1)
+        key = *p;
     return key;
 }
 
+inline uint64_t short_hash(uint64_t x, uint64_t n) { return (x ^ (x >> 23)) + n * UINT64_C(0xa0761d6478bd642f); }
 inline size_t index_for(uint64_t x, int bits) {
     return ((x ^ (x >> 32)) * UINT64_C(0x9e3779b185ebca87)) >> (64 - bits);
 }
@@ -88,6 +91,7 @@ struct Grammar {
     std::vector<Byte> classes;
     std::vector<Join> joins;
     std::vector<uint64_t> slots;
+    std::array<Id, 65536> byte_pairs;
     std::vector<ShortWord> words;
     std::vector<LongWord> longer;
     std::array<std::array<Byte, 256>, 256> adjacent{};
@@ -96,7 +100,15 @@ struct Grammar {
     std::array<bool, 256> direct_lead{};
     std::vector<std::array<Id, 128>> extra{1};
     std::vector<Id> terminal{missing};
+    struct Gate {
+        Id candidate = missing, id = missing;
+        Id left = missing, right = missing;
+    };
+    std::vector<Gate> triggers;
+    // True only if every reachable word of up to 16 bytes fit in the bounded tables.
+    bool complete = false;
     int pair_bits = 0;
+    Id base_result = missing;
     static constexpr int word_bits = 18;
 
     explicit Grammar(Reader r) {
@@ -109,9 +121,14 @@ struct Grammar {
         const Id singles = r.read(), runs = r.read(), count = r.read(), specials = r.read();
         require(vocab && vocab < (1u << 20) && eos < vocab && singles <= vocab && runs <= 0x110000 &&
                 count <= vocab && specials <= 8192);
-        for (auto& id : bytes) { id = r.read(); require(id < vocab); }
-        if (family == gemma) scalar.assign(0x110000, missing);
-        else classes.resize(0x110000);
+        for (auto& id : bytes) {
+            id = r.read();
+            require(id < vocab);
+        }
+        if (family == gemma)
+            scalar.assign(0x110000, missing);
+        else
+            classes.resize(0x110000);
         for (Id i = 0; i < singles; ++i) {
             Id cp = r.read(), id = r.read();
             require(cp < scalar.size() && id < vocab);
@@ -122,7 +139,8 @@ struct Grammar {
             scalar[32] = scalar[0x2581];
             std::copy_n(scalar.begin(), 128, ascii.begin());
             std::fill(ascii.begin() + 128, ascii.end(), missing);
-        } else ascii = bytes;
+        } else
+            ascii = bytes;
         Id cursor = 0;
         Byte last = 0;
         for (Id i = 0; i < runs; ++i) {
@@ -142,7 +160,7 @@ struct Grammar {
             Id a = r.read(), b = r.read(), c = r.read();
             require(a < vocab && b < vocab && c < vocab && producer[c] == missing);
             producer[c] = i;
-            joins.push_back({a,b,c});
+            joins.push_back({a, b, c});
             const uint64_t key = (uint64_t(a) << 20) | b;
             size_t pos = index_for(key, pair_bits);
             while (slots[pos]) pos = (pos + 1) & (slots.size() - 1);
@@ -168,8 +186,7 @@ struct Grammar {
             Id id = r.read();
             auto s = r.text();
             require(id < vocab && (family == tekken || family == o200k));
-            direct_lead[Byte(s.front())] = true;
-            direct.emplace(std::move(s),id);
+            direct.emplace(std::move(s), id);
         }
         require(r.cursor == r.end);
         build_frontier(producer);
@@ -177,13 +194,12 @@ struct Grammar {
     }
 
     void verify_cuts() const {
-        auto alpha = [](unsigned c) { return (c|32u)-'a' < 26u; };
-        auto other = [alpha](unsigned c) { return c != ' ' && c-'0' >= 10u && !alpha(c); };
+        auto alpha = [](unsigned c) { return (c | 32u) - 'a' < 26u; };
+        auto other = [alpha](unsigned c) { return c != ' ' && c - '0' >= 10u && !alpha(c); };
         for (unsigned a = 0; a < 128; ++a) {
             for (unsigned b = 0; b < 128; ++b) {
                 if (!adjacent[a][b]) continue;
-                require((alpha(b) && (alpha(a) || a == ' ')) ||
-                        (other(b) && (other(a) || a == ' ')) ||
+                require((alpha(b) && (alpha(a) || a == ' ')) || (other(b) && (other(a) || a == ' ')) ||
                         (b == ' ' && (a == '>' || a == ' ')));
             }
         }
@@ -211,12 +227,37 @@ struct Grammar {
             using Word = unsigned __int128;
             const Word a = (Word(l.high) << 64) | l.key;
             const Word b = (Word(r.high) << 64) | r.key;
-            const Word result = a | (b << (8*l.size));
+            const Word result = a | (b << (8 * l.size));
             span.key = uint64_t(result);
             span.high = uint64_t(result >> 64);
         }
         if (l.last < 256 && r.first < 256) adjacent[l.last][r.first] = 1;
         return span;
+    }
+
+    bool insert_word(uint64_t first, uint64_t tail, Id n, Id id) {
+        if (n == 2) {
+            byte_pairs[first] = id;
+            return true;
+        }
+        if (n <= 8) {
+            size_t k = index_for(short_hash(first, n), word_bits);
+            for (unsigned i = 0; i < 64; ++i, k = (k + 1) & (words.size() - 1)) {
+                if (!words[k].size) {
+                    words[k] = {first, id, n};
+                    return true;
+                }
+            }
+        } else if (n <= 16) {
+            size_t k = index_for(long_hash(first, tail), 17);
+            for (unsigned i = 0; i < 24; ++i, k = (k + 1) & (longer.size() - 1)) {
+                if (!longer[k].size) {
+                    longer[k] = {first, tail, id, n};
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     void build_frontier(const std::vector<Id>& producer) {
@@ -231,23 +272,61 @@ struct Grammar {
         }
         words.resize(1u << word_bits);
         longer.resize(1u << 17);
-        for (const auto& join : joins) {
+        complete = true;
+        byte_pairs.fill(missing);
+        bool linear = !joins.empty();
+        for (Id rank = 0; rank < joins.size(); ++rank) {
+            const auto& join = joins[rank];
+            if (join.result != joins[0].result + rank) linear = false;
             const auto s = derive(join.result, spans, producer, 0);
             if (s.size > 16) continue;
-            if (s.size <= 8) {
-                size_t k = index_for(s.key, word_bits);
-                for (unsigned i=0;i<4;++i,k=(k+1)&(words.size()-1)) {
-                    if (!words[k].size) { words[k]={s.key,join.result,s.size}; break; }
-                }
-            } else {
-                const uint64_t tail = uint64_t(((static_cast<unsigned __int128>(s.high) << 64) | s.key) >> (8*(s.size-8)));
-                size_t k = index_for(long_hash(s.key,tail), 17);
-                for (unsigned i=0;i<4;++i,k=(k+1)&(longer.size()-1)) {
-                    if (!longer[k].size) { longer[k]={s.key,tail,join.result,s.size}; break; }
-                }
+            const auto wide = (static_cast<unsigned __int128>(s.high) << 64) | s.key;
+            const auto tail = s.size > 8 ? uint64_t(wide >> (8 * (s.size - 8))) : 0;
+            if (!insert_word(s.key, tail, s.size, join.result)) complete = false;
+        }
+        for (const auto& [key, id] : direct) {
+            const Byte* data = reinterpret_cast<const Byte*>(key.data());
+            const Id n = Id(key.size());
+            if (n > 16 ||
+                !insert_word(word_key(data, std::min(8u, n)), n > 8 ? word_key(data + n - 8, 8) : 0, n, id)) {
+                direct_lead[data[0]] = true;
+            }
+        }
+        if (linear) base_result = joins[0].result;
+        if (family == gemma) {
+            for (unsigned i = 0; i < 128; ++i)
+                if (ascii[i] == missing) ascii[i] = bytes[i];
+        }
+        // A join may commute with earlier steps only when its product cannot
+        // introduce an even earlier competing join. Non-monotone vocabularies
+        // need this check independently of both boundary tests.
+        triggers.resize(65536);
+        std::vector<Id> incident(vocab, missing);
+        for (Id k = 0; k < joins.size(); ++k) {
+            const auto& j = joins[k];
+            incident[j.left] = std::min(incident[j.left], k);
+            incident[j.right] = std::min(incident[j.right], k);
+        }
+        for (Id k = 0; k < joins.size(); ++k) {
+            const auto& j = joins[k];
+            const auto& a = spans[j.left];
+            const auto& b = spans[j.right];
+            if (a.last >= 256 || b.first >= 256) continue;
+            auto& gate = triggers[a.last + (b.first << 8)];
+            // Left and right include *all* composite neighbours with this
+            // terminal byte, not just the neighbouring singleton.
+            if (b.size == 1) gate.left = std::min(gate.left, k);
+            if (a.size == 1) gate.right = std::min(gate.right, k);
+            if (a.size == 1 && b.size == 1 && incident[j.result] > k) {
+                gate.candidate = k;
+                gate.id = j.result;
             }
         }
     }
+
+    const Gate& gate(const Byte* p) const { return triggers[p[0] | (p[1] << 8)]; }
+
+    Id result(Id k) const { return base_result == missing ? joins[k].result : base_result + k; }
 
     Id rank(Id a, Id b) const {
         const uint64_t key = (uint64_t(a) << 20) | b;
@@ -264,23 +343,24 @@ struct Grammar {
         if (n <= 8) {
             uint64_t key;
             if (available >= 8) {
-                std::memcpy(&key,s,8);
-                key &= UINT64_MAX >> ((8-n)*8);
-            } else key = word_key(s, unsigned(n));
-            size_t k = index_for(key, word_bits);
-            for (unsigned i=0;i<4;++i,k=(k+1)&(words.size()-1)) {
+                std::memcpy(&key, s, 8);
+                key &= UINT64_MAX >> ((8 - n) * 8);
+            } else
+                key = word_key(s, unsigned(n));
+            size_t k = index_for(short_hash(key, n), word_bits);
+            for (unsigned i = 0; i < 64; ++i, k = (k + 1) & (words.size() - 1)) {
                 const auto& w = words[k];
-                if (w.size == n && w.data == key) return w.id;
+                if (((w.size ^ n) | (w.data ^ key)) == 0) return w.id;
                 if (!w.size) break;
             }
         } else if (n <= 16) {
-            uint64_t a,b;
-            std::memcpy(&a,s,8);
-            std::memcpy(&b,s+n-8,8);
-            size_t k = index_for(long_hash(a,b),17);
-            for (unsigned i=0;i<4;++i,k=(k+1)&(longer.size()-1)) {
+            uint64_t a, b;
+            std::memcpy(&a, s, 8);
+            std::memcpy(&b, s + n - 8, 8);
+            size_t k = index_for(long_hash(a, b), 17);
+            for (unsigned i = 0; i < 24; ++i, k = (k + 1) & (longer.size() - 1)) {
                 const auto& w = longer[k];
-                if (w.first == a && w.last == b && w.size == n) return w.id;
+                if (((w.size ^ n) | (w.first ^ a) | (w.last ^ b)) == 0) return w.id;
                 if (!w.size) break;
             }
         }
@@ -291,4 +371,4 @@ struct Grammar {
         return missing;
     }
 };
-}  // namespace ranked_text
+} // namespace ranked_text

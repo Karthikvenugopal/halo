@@ -10,9 +10,29 @@ For a retained production A B → C, put the pair (last terminal of A, first ter
 
 For byte-level tokenizers the first boundaries instead come from the pretokenizer. On its plain ASCII sublanguage a letter can continue a word, a prefix space or a lone prefix punctuation mark. For Tekken a lowercase-to-uppercase transition starts another word. Punctuation continues punctuation or a prefix space. The scanner emits only complete pieces before a control byte, non-ASCII scalar, doubled space or Qwen apostrophe. The unfinished piece starts again in the exact recognizer. NFC runs after literal-token recognition. A combining mark or a non-Yes normalization quick check sends the affected region through the pinned normalizer. Include the preceding ASCII starter, if any, and continue to the next ASCII starter after the last potential change. No ASCII scalar has a nonzero combining class or composes backwards. The two outside portions are already normalized and the joins at those starters cannot change them.
 
-The three o200k-style dictionaries share a recognizer, while each keeps its own IDs, specials and productions. An optional contraction belongs to the preceding word. Numbers are grouped into runs of up to three Unicode number scalars. The ASCII scan hands a piece containing an apostrophe or digit back to the exact recognizer before emitting a boundary for that piece. The three tokenizers preserve decomposed input.
+The three o200k-style dictionaries share a recognizer, while each keeps its own IDs, specials and productions. An optional contraction belongs to the preceding word. Numbers are grouped into runs of up to three Unicode number scalars. The ASCII scan handles groups up to three digits. An apostrophe or fourth consecutive digit sends the open piece back to the exact recognizer. The three tokenizers preserve decomposed input.
 
 A lookup compares both the length and the exact bytes of a derived spelling. A hit consumes an entire independent piece. On a miss the original priority order is replayed. Large pieces use a heap with stale edge checks. This avoids relying on greedy longest-prefix selection or the assumption that merge priorities increase along the derivation.
+
+## Which joins can move earlier
+
+Let a singleton pair A B have rank k and product C. Lower ranks run first. Two neighbouring raw symbols need not stay singletons. The grammar computes three bounds for each candidate.
+
+1. On the left, minimize the rank of X A over every possible X ending in the preceding byte.
+2. On the right, minimize the rank of B Y over every possible Y starting in the following byte.
+3. For C, minimize the rank of every production that takes C as either input.
+
+Use infinity for a missing neighbour or an empty set. A pair can move early if k is strictly smaller than the first bound, no larger than the second, and strictly smaller than the third. On a tie the leftmost pair runs first. For Gemma the test applies only to ASCII symbols and leaves any neighbour with a non-ASCII seam to the ordinary reducer.
+
+The first two inequalities prevent either endpoint from being consumed before the pair. Until the pair wins, all earlier operations are disjoint from it. The third inequality means an early C cannot introduce a new winner ahead of those operations. The steps therefore commute, including when two certified pairs are adjacent. After contracting them, the reducer still uses rank and then position. If the short spelling table fits every reachable byte-level spelling of the relevant size, a miss also proves at least two tokens must survive. This saves the final futile lookup.
+
+The third test came from a failure. In Inkling, `--->` reduces to `--` and `->`. Moving the first `--` early exposes `---` before the arrow has formed. That newly available production outranks the arrow. Rejecting the premature step handles dictionaries with priorities that decrease up a derivation. The regression lives in `test_inkling_priority_can_drop_after_a_join`.
+
+## Following the data into training
+
+The same document lengths are enough to construct an unpadded training batch. For lengths L, let S be their exclusive prefix sum. Concatenate the token arrays and mask the first label at each S. A position vector is the cumulative sum of ones, starting from zero, with L[i] subtracted at S[i+1]. Thus a document of length three followed by one of length two gives increments [0, 1, 1, -2, 1] and positions [0, 1, 2, 0, 1]. The cumulative lengths and sequence index for attention come from the same starts.
+
+The SFT path in `halo/data/collators/packed_columns.py` preserves the sampler, precomputed labels, real EOS tokens, and model-specific marker flags. It accepts ordinary packed artifacts from either implementation. The data loader benchmark and the paired training check are independent diagnostics. The only competition result comes from the unmodified reference driver.
 
 ## How to reproduce the build
 

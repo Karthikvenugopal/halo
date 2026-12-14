@@ -83,7 +83,8 @@ mask for tokenization and respects `append_eos`. The BFD path packs the same map
 publishing the ordinary artifact. It requires one of the exact local tokenizer snapshots described in the
 [build notes](../../competition/grammar/README.md), Linux x86-64-v3 and the image's tokenizer versions.
 Unsupported models, overrides and layouts use the original tokenizer or Arrow reader. A corrupt selected
-grammar, binary or changing source raises an error. The opt-in leaves distributed training paths alone.
+grammar, binary or changing source raises an error. For packed text SFT it can also use
+[columnar training batches](collators.md#columnar-training-batches).
 
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered

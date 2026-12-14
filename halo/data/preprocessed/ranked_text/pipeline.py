@@ -78,7 +78,9 @@ def ranked_split(
     if pack_window and (config.packing_strategy != "bfd" or not 0 < config.max_length <= 65536):
         return None
     workers = resolve_map_num_proc(config.num_proc)
-    packers = min(2, workers // 4) if pack_window else 0
+    # The writer already consumes ordered windows. Let it pack them too, while
+    # the other workers decode pages. One worker handles both stages serially.
+    packers = int(bool(pack_window) and workers > 1)
     readers = max(1, workers - packers)
     eos = encoder.eos if config.append_eos else None
     accepted = 0
